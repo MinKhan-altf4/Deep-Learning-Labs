@@ -4,21 +4,21 @@
 <style>
 @page { size: A4; margin: 6mm 6mm 6mm 6mm; }
 * { box-sizing: border-box; }
-body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.56pt; line-height: 1.22; overflow-wrap: break-word; margin: 0; color:#111; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.13pt; line-height: 1.22; overflow-wrap: break-word; margin: 0; color:#111; }
 .page { width: 198mm; height: 284.5mm; column-count: 3; column-gap: 3mm; column-rule: 0.3pt solid #bbb;
         column-fill: auto; page-break-after: always; overflow: hidden; }
 .page:last-child { page-break-after: auto; }
-h1 { column-span: all; font-size: 10.58pt; margin: 0 0 1.5mm 0; padding: 1mm 2mm; background:#1f3a5f; color:#fff; }
-h1 small { font-weight: normal; font-size: 7.82pt; }
-h2 { font-size: 9.20pt; margin: 1.6mm 0 0.6mm 0; padding: 0.4mm 1.2mm; background:#dbe7f5; border-left: 2.2pt solid #1f3a5f; break-after: avoid; }
-h3 { font-size: 8.56pt; margin: 1mm 0 0.3mm 0; color:#1f3a5f; break-after: avoid; }
+h1 { column-span: all; font-size: 10.05pt; margin: 0 0 1.5mm 0; padding: 1mm 2mm; background:#1f3a5f; color:#fff; }
+h1 small { font-weight: normal; font-size: 7.43pt; }
+h2 { font-size: 8.74pt; margin: 1.6mm 0 0.6mm 0; padding: 0.4mm 1.2mm; background:#dbe7f5; border-left: 2.2pt solid #1f3a5f; break-after: avoid; }
+h3 { font-size: 8.13pt; margin: 1mm 0 0.3mm 0; color:#1f3a5f; break-after: avoid; }
 p { margin: 0.4mm 0; }
 ul, ol { margin: 0.3mm 0 0.5mm 0; padding-left: 3.3mm; }
 li { margin: 0.1mm 0; }
-.f { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 9.02pt; background:#f6f6f6;
+.f { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 8.57pt; background:#f6f6f6;
      border:0.3pt solid #ddd; padding: 0.5mm 1mm; margin: 0.5mm 0; break-inside: avoid; }
 .f div { margin: 0.15mm 0; }
-.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 9.02pt; }
+.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 8.57pt; }
 .warn { background:#fff3d6; border-left: 2pt solid #e0a100; padding: 0.4mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
 .ex, .f { overflow-wrap: anywhere; }
 #p4 { column-count: 2; }
@@ -27,10 +27,10 @@ table.num td, table.num th { white-space: nowrap; overflow-wrap: normal; }
 table { border-collapse: collapse; width: 100%; margin: 0.5mm 0; break-inside: avoid; }
 td, th { border: 0.3pt solid #999; padding: 0.15mm 0.6mm; vertical-align: top; }
 th { background: #eef2f7; }
-table.num td, table.num th { text-align: right; font-size: 7.36pt; padding: 0 0.6mm; font-variant-numeric: tabular-nums; }
-table.ln td, table.ln th { font-size: 6.72pt; padding: 0 0.3mm; }
+table.num td, table.num th { text-align: right; font-size: 6.99pt; padding: 0 0.6mm; font-variant-numeric: tabular-nums; }
+table.ln td, table.ln th { font-size: 6.38pt; padding: 0 0.3mm; }
 b.k { color:#b00020; }
-.small { font-size: 7.73pt; }
+.small { font-size: 7.34pt; }
 </style></head><body>
 
 <!-- =========================== TRANG 1 =========================== -->
@@ -142,11 +142,7 @@ Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.1
 </table>
 <p class="small"><b>XOR không tách tuyến tính</b> ⇒ 1 perceptron không giải được, cần MLP (tầng ẩn). MLP hàm bước: tính lần lượt neuron 1 → 2 → 3, mỗi neuron sᵢ = Σwx + b rồi τ. XOR(1,1): n₁=1, n₂=1 → s=−0.5 → 0.</p>
 <div class="ex"><b>Đề cũ 2.2</b> w₀=(−0.5,1), b₀=0.5: s=−0.5x₁+x₂+0.5; biên x₂=0.5x₁−0.5 qua (1,0),(0,−0.5). a(0,0): s=0.5→+1 ✗; b(0,1): 1.5→+1 ✗; c(1,0): 0→+1 ✗; d(1,1): 1→+1 ✓ (t=−1,−1,−1,+1). J = 0.5+1.5+0 = 2.0.</div>
-</div>
 
-<!-- =========================== TRANG 2 =========================== -->
-<div class="page" id="p2">
-<h1>TỜ 2/4 — Perceptron→MLP: tham số, lan truyền thuận/ngược; CNN <small>(M02, M03-B2, M04, M05-B3)</small></h1>
 <h2>7. Thuật ngữ, chuẩn hóa, optimizer</h2>
 <ul>
 <li><b>Epoch</b> = 1 lượt qua toàn bộ N mẫu; <b>iteration</b> = 1 lần cập nhật; số iteration/epoch = ⌈N/B⌉.</li>
@@ -160,6 +156,11 @@ Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.1
 <div>Bước 1 của Adam: m̂=g, v̂=g² ⇒ bước ≈ η·sign(g)</div>
 </div>
 <p class="small"><b>Khởi tạo</b>: 1 neuron khởi tạo 0 được (M01), nhưng MLP mà mọi trọng số = 0 thì các neuron ẩn đối xứng, học giống hệt nhau → dùng khởi tạo ngẫu nhiên nhỏ (Xavier cho tanh/sigmoid, He cho ReLU).</p>
+</div>
+
+<!-- =========================== TRANG 2 =========================== -->
+<div class="page" id="p2">
+<h1>TỜ 2/4 — MLP: tham số, lan truyền thuận/ngược, đồ thị tính toán <small>(M02, M03-B2, M04, M05-B3)</small></h1>
 
 
 <h2>8. Kiến trúc &amp; kích thước</h2>
@@ -234,7 +235,45 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </div>
 <div class="ex">ŷ=0.67524, y=1: L=−ln 0.67524=0.3927; δ⁽²⁾=−0.32476 · h=[0.97;0;0;0] → ∂W⁽²⁾=[−0.3150,0,0,0], ∂b⁽²⁾=−0.3248 · W⁽²⁾=[0.6,−0.4,0.2,0.5], mask=[1,0,0,0] → δ⁽¹⁾=[−0.1949;0;0;0] · x=[1.2;−0.7;0.3] → hàng 1 của ∂W⁽¹⁾=[−0.2338, 0.1364, −0.0585], các hàng khác 0; ∂b⁽¹⁾=[−0.1949;0;0;0].</div>
 
-<h2>17. CNN — kích thước, tham số, tính tay</h2>
+<h2>17. Đồ thị tính toán (computation graph)</h2>
+<ul class="small">
+<li><b>Nút biến</b> (hộp): đầu vào x, tham số W, b, và mọi kết quả trung gian; <b>nút phép toán</b> (tròn): ×, +, flatten, ReLU, softmax…</li>
+<li>Mũi tên theo chiều tính <b>xuôi</b>; ghi <b>kích thước</b> cạnh mỗi biến; tham số (W, b) là lá đi vào phép toán.</li>
+<li>Mỗi dòng công thức = 1 nút phép toán + 1 nút kết quả.</li>
+</ul>
+<div class="ex"><b>Đề 3.2</b> (n = flatten(x), m = W⁽¹⁾n + b⁽¹⁾, h = ReLU(m), z = W⁽²⁾h + b⁽²⁾, y = softmax(z); H = số neuron ẩn):<svg viewBox="0 0 260 172" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Cambria, serif"><defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs><rect x="4.0" y="26" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="22" y="37.5" text-anchor="middle" font-size="9" font-style="italic">x</text><text x="22" y="50" text-anchor="middle" font-size="6.5" fill="#444">10×10</text><line x1="40" y1="34" x2="58" y2="34" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><ellipse cx="80" cy="34" rx="21.0" ry="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="80" y="37" text-anchor="middle" font-size="7.5">flatten</text><line x1="101" y1="34" x2="117" y2="34" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="117.0" y="26" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="135" y="37.5" text-anchor="middle" font-size="9" font-style="italic">n</text><text x="135" y="50" text-anchor="middle" font-size="6.5" fill="#444">100×1</text><line x1="153" y1="34" x2="183" y2="34" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="192" cy="34" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="192" y="37.5" text-anchor="middle" font-size="10">×</text><rect x="172.0" y="2" width="40" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="192" y="13.5" text-anchor="middle" font-size="9" font-style="italic">W⁽¹⁾</text><line x1="192" y1="18" x2="192" y2="26" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><text x="226" y="13" font-size="6.5" fill="#444">H×100</text><path d="M192,42 L192,64 L22,64 L22,84" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="22" cy="92" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="22" y="95.5" text-anchor="middle" font-size="10">+</text><rect x="37.0" y="60" width="30" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="52" y="71.5" text-anchor="middle" font-size="9" font-style="italic">b⁽¹⁾</text><text x="70" y="71.5" text-anchor="start" font-size="6.5" fill="#444">H×1</text><path d="M52,76 L52,82 L28,87" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><line x1="30" y1="92" x2="66" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="66.0" y="84" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="84" y="95.5" text-anchor="middle" font-size="9" font-style="italic">m</text><text x="84" y="108" text-anchor="middle" font-size="6.5" fill="#444">H×1</text><line x1="102" y1="92" x2="116" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><ellipse cx="134" cy="92" rx="17.0" ry="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="134" y="95" text-anchor="middle" font-size="7.5">ReLU</text><line x1="151" y1="92" x2="165" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="165.0" y="84" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="183" y="95.5" text-anchor="middle" font-size="9" font-style="italic">h</text><text x="183" y="108" text-anchor="middle" font-size="6.5" fill="#444">H×1</text><line x1="201" y1="92" x2="222" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="231" cy="92" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="231" y="95.5" text-anchor="middle" font-size="10">×</text><rect x="211.0" y="60" width="40" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="231" y="71.5" text-anchor="middle" font-size="9" font-style="italic">W⁽²⁾</text><line x1="231" y1="76" x2="231" y2="84" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><text x="216" y="110" font-size="6.5" fill="#444">10×H</text><path d="M231,100 L231,122 L22,122 L22,142" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="22" cy="150" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="22" y="153.5" text-anchor="middle" font-size="10">+</text><rect x="37.0" y="118" width="30" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="52" y="129.5" text-anchor="middle" font-size="9" font-style="italic">b⁽²⁾</text><text x="70" y="129.5" text-anchor="start" font-size="6.5" fill="#444">10×1</text><path d="M52,134 L52,140 L28,145" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><line x1="30" y1="150" x2="66" y2="150" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="66.0" y="142" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="84" y="153.5" text-anchor="middle" font-size="9" font-style="italic">z</text><text x="84" y="166" text-anchor="middle" font-size="6.5" fill="#444">10×1</text><line x1="102" y1="150" x2="118" y2="150" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><ellipse cx="144" cy="150" rx="25.0" ry="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="144" y="153" text-anchor="middle" font-size="7.5">softmax</text><line x1="169" y1="150" x2="187" y2="150" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="187.0" y="142" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="205" y="153.5" text-anchor="middle" font-size="9" font-style="italic">y</text><text x="205" y="166" text-anchor="middle" font-size="6.5" fill="#444">10×1 (Σ=1)</text></svg>
+<span class="small">Đề in nhầm y = softmax(x): đúng là softmax(z). Số tham số = 100H + H + 10H + 10.</span></div>
+<div class="f">
+<div><b>Lan truyền ngược trên đồ thị</b>: đi ngược từ L, tại mỗi nút:</div>
+<div>gradient vào = gradient từ trên (upstream) × đạo hàm cục bộ (local)</div>
+<div>Nút có nhiều nhánh ra ⇒ <b>cộng</b> các gradient lại</div>
+<div><b>+</b>: chia đều gradient cho mọi đầu vào · <b>×</b> (a·b): ∂/∂a = upstream·b, ∂/∂b = upstream·a (“đổi chéo”) · <b>max</b>: chỉ nhánh lớn nhất nhận gradient</div>
+</div>
+<div class="ex"><b>VD</b> f = (x + y)·z, x=−2, y=5, z=−4: q = x+y = 3, f = q·z = −12. Ngược: ∂f/∂f = 1 → ∂f/∂z = q = 3, ∂f/∂q = z = −4 → ∂f/∂x = ∂f/∂y = −4·1 = −4.</div>
+
+<h2>18. Embedding, Dropout, BatchNorm</h2>
+<ul>
+<li><b>Embedding</b> E ∈ ℝ^(V×d): e(w) = hàng của E = one-hotᵀ·E. Số tham số = V·d. Bag-of-embeddings: x = (1/T)Σ e(wₜ).</li>
+<li><b>Dropout</b> (p): lúc train tắt ngẫu nhiên neuron với xác suất p, nhân phần còn lại với 1/(1−p) (inverted dropout); lúc test giữ nguyên ⇒ chống overfitting.</li>
+<li><b>BatchNorm</b>: x̂ = (x−μ_B)/√(σ²_B+ε), y = γx̂+β ⇒ ổn định, train nhanh hơn, cho phép η lớn hơn.</li>
+<li><b>Early stopping</b>: dừng khi loss validation không giảm sau k epoch.</li>
+</ul>
+
+<h2>19. Kiểm tra nhanh kích thước</h2>
+<table>
+<tr><th>Đại lượng</th><th>Kích thước</th></tr>
+<tr><td>x (1 mẫu)</td><td>n₀×1</td></tr>
+<tr><td>W⁽ˡ⁾ · ∂L/∂W⁽ˡ⁾</td><td>nₗ×nₗ₋₁</td></tr>
+<tr><td>b⁽ˡ⁾, z⁽ˡ⁾, a⁽ˡ⁾, δ⁽ˡ⁾</td><td>nₗ×1</td></tr>
+<tr><td>Batch X (B mẫu, dạng hàng)</td><td>B×n₀ → Z = XWᵀ + bᵀ</td></tr>
+<tr><td>Softmax ŷ, one-hot y</td><td>K×1</td></tr>
+</table>
+</div>
+
+<!-- =========================== TRANG 3 =========================== -->
+<div class="page" id="p3">
+<h1>TỜ 3/4 — (CUỐI KỲ) CNN, RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
+<h2>20. CNN — kích thước, tham số, tính tay</h2>
 <div class="f">
 <div><b>O = ⌊(N + 2P − K)/S⌋ + 1</b>  (N: cạnh vào, K: kernel, P: padding, S: stride)</div>
 <div>“valid”: P=0 · “same” (S=1): P=(K−1)/2 ⇒ O=N</div>
@@ -257,30 +296,8 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 <tr><td>Dense 10 (softmax)</td><td>10</td><td>128·10+10=1 290</td></tr>
 </table>
 <p class="small"><b>Vì sao CNN</b>: kết nối cục bộ + chia sẻ trọng số ⇒ ít tham số hơn Dense rất nhiều; pooling giảm kích thước, bất biến dịch chuyển nhỏ; học đặc trưng phân cấp (cạnh → hình → vật). Transfer learning: dùng lại mạng đã huấn luyện, fine-tune tầng cuối.</p>
-</div>
 
-<!-- =========================== TRANG 3 =========================== -->
-<div class="page" id="p3">
-<h1>TỜ 3/4 — RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
-<h2>18. Embedding, Dropout, BatchNorm</h2>
-<ul>
-<li><b>Embedding</b> E ∈ ℝ^(V×d): e(w) = hàng của E = one-hotᵀ·E. Số tham số = V·d. Bag-of-embeddings: x = (1/T)Σ e(wₜ).</li>
-<li><b>Dropout</b> (p): lúc train tắt ngẫu nhiên neuron với xác suất p, nhân phần còn lại với 1/(1−p) (inverted dropout); lúc test giữ nguyên ⇒ chống overfitting.</li>
-<li><b>BatchNorm</b>: x̂ = (x−μ_B)/√(σ²_B+ε), y = γx̂+β ⇒ ổn định, train nhanh hơn, cho phép η lớn hơn.</li>
-<li><b>Early stopping</b>: dừng khi loss validation không giảm sau k epoch.</li>
-</ul>
-
-<h2>19. Kiểm tra nhanh kích thước</h2>
-<table>
-<tr><th>Đại lượng</th><th>Kích thước</th></tr>
-<tr><td>x (1 mẫu)</td><td>n₀×1</td></tr>
-<tr><td>W⁽ˡ⁾ · ∂L/∂W⁽ˡ⁾</td><td>nₗ×nₗ₋₁</td></tr>
-<tr><td>b⁽ˡ⁾, z⁽ˡ⁾, a⁽ˡ⁾, δ⁽ˡ⁾</td><td>nₗ×1</td></tr>
-<tr><td>Batch X (B mẫu, dạng hàng)</td><td>B×n₀ → Z = XWᵀ + bᵀ</td></tr>
-<tr><td>Softmax ŷ, one-hot y</td><td>K×1</td></tr>
-</table>
-
-<h2>20. RNN (vanilla, Elman)</h2>
+<h2>21. RNN (vanilla, Elman)</h2>
 <div class="f">
 <div><b>hₜ = tanh(W_x xₜ + W_h hₜ₋₁ + b_h)</b> ,  h₀ = 0</div>
 <p class="small"><b>Đề 5.2 (ký hiệu U, V, W)</b>: sₜ = tanh(U·xₜ + W·sₜ₋₁ + b), oₜ = softmax(V·sₜ + c), s₀ = 0; U, V, W dùng chung mọi t.</p>
@@ -304,7 +321,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 <b>M03</b> 4 bước, H=3: h₄=[−0.3523;0.6213;0.0750], z=−0.2030 → ŷ=0.4494 → lớp 0.</div>
 <p><b>Vai trò h_T</b>: vector tóm tắt (encoding) cả chuỗi, được cập nhật qua từng token nên chứa thông tin h₁…h_{T−1} và x_T; many-to-one chỉ đưa h_T vào lớp phân loại.</p>
 
-<h2>21. BPTT, vanishing / exploding gradient</h2>
+<h2>22. BPTT, vanishing / exploding gradient</h2>
 <div class="f">
 <div>∂L/∂hₖ = ∂L/∂h_T · ∏_{t=k+1}^{T} ∂hₜ/∂hₜ₋₁ ,  ∂hₜ/∂hₜ₋₁ = diag(1 − hₜ²)·W_h</div>
 <div>Tích nhiều thừa số &lt;1 ⇒ <b>triệt tiêu</b> (khó nhớ xa); &gt;1 ⇒ <b>bùng nổ</b></div>
@@ -312,7 +329,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </div>
 <p class="small">Khắc phục: LSTM/GRU (đường cộng tính qua cₜ), gradient clipping (bùng nổ), khởi tạo tốt, truncated BPTT, attention.</p>
 
-<h2>22. LSTM</h2>
+<h2>23. LSTM</h2>
 <div class="f">
 <div>fₜ = σ(W_f[hₜ₋₁; xₜ] + b_f)  — cổng quên</div>
 <div>iₜ = σ(W_i[hₜ₋₁; xₜ] + b_i)  — cổng vào</div>
@@ -327,14 +344,14 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </ul>
 <div class="ex"><b>M05-B5</b> (f=i=o=0.5, g=tanh(0.5)=0.4621 mỗi bước): c₁=0.5·0+0.5·0.4621=0.2311, h₁=0.5·tanh(0.2311)=0.1135; c₂=0.5·0.2311+0.2311=0.3466, h₂=0.5·tanh(0.3466)=0.1667; ŷ=1+2·0.1667=1.3333; logit=5·0.1667−1=−0.1667 → p=0.4584 → không cảnh báo.</div>
 
-<h2>23. GRU (tham khảo)</h2>
+<h2>24. GRU (tham khảo)</h2>
 <div class="f">
 <div>zₜ = σ(W_z[hₜ₋₁;xₜ]) ,  rₜ = σ(W_r[hₜ₋₁;xₜ])</div>
 <div>h̃ₜ = tanh(W[rₜ⊙hₜ₋₁; xₜ]) ,  hₜ = (1−zₜ)⊙hₜ₋₁ + zₜ⊙h̃ₜ</div>
 <div>Số tham số = 3·[H(D+H) + H] (ít hơn LSTM, không có cₜ)</div>
 </div>
 
-<h2>24. Seq2Seq (encoder–decoder)</h2>
+<h2>25. Seq2Seq (encoder–decoder)</h2>
 <div class="f">
 <div>Encoder: hₜ = tanh(W_x xₜ + W_h hₜ₋₁) ;  <b>c = h_T</b> (vector ngữ cảnh)</div>
 <div>Decoder: sₜ = tanh(f(sₜ₋₁, e(yₜ₋₁), c)) ;  zₜ = W_o sₜ + b_o ;  <b>pₜ = softmax(zₜ)</b></div>
@@ -347,10 +364,10 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </ul>
 <div class="ex"><b>M05-B6</b> “turn left”: h₁=tanh(0.5)=0.4621, h₂=tanh(0.25+0.2311)=0.4471=c. s₁=tanh(0.5·0.4471)=0.2199 → z₁=[0.4398;−0.2199;0;−1] → p₁=[0.4170;0.2156;0.2686;0.0988] → “tournez”. e₁=1: s₂=tanh(0.2236+0.5)=0.6191 → z₂=[−1.7618;1.3809;0;−1] → p₂=[0.0311;0.7210;0.1812;0.0667] → “gauche”.</div>
 
-<h2>25. RNN vs MLP bag-of-embeddings</h2>
+<h2>26. RNN vs MLP bag-of-embeddings</h2>
 <p>Trung bình embedding <b>làm mất thứ tự từ</b>: “dog bites man” và “man bites dog” cho cùng x. RNN xử lý tuần tự, giữ ngữ cảnh trong hₜ ⇒ phân biệt được; tín hiệu ở bước đầu (VD “hoàn tiền”) vẫn ảnh hưởng tới h_T. Hạn chế RNN: phụ thuộc dài (vanishing), xử lý tuần tự khó song song.</p>
 
-<h2>26. Các kiểu RNN</h2>
+<h2>27. Các kiểu RNN</h2>
 <table>
 <tr><th>Kiểu</th><th>Ví dụ</th></tr>
 <tr><td>one-to-one</td><td>MLP thường</td></tr>
@@ -361,7 +378,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </table>
 <p class="small"><b>Bidirectional</b>: hₜ = [→hₜ ; ←hₜ] (kích thước 2H), dùng ngữ cảnh 2 phía, không dùng cho sinh văn bản tự hồi quy. <b>Stacked RNN</b>: hₜ của tầng dưới là xₜ của tầng trên.</p>
 
-<h2>27. Attention tính tay</h2>
+<h2>28. Attention tính tay</h2>
 <div class="f">
 <div>Điểm: eᵢ = sᵀhᵢ (dot) · hoặc vᵀtanh(W₁s+W₂hᵢ) (additive)</div>
 <div>αᵢ = softmax(e)ᵢ = exp(eᵢ)/Σⱼexp(eⱼ) ;  c = Σᵢ αᵢhᵢ</div>
@@ -369,7 +386,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </div>
 <div class="ex">VD h₁=[1;0], h₂=[0;1], s=[2;0]: e=(2,0) → α=(e²/(e²+1), 1/(e²+1))=(0.8808, 0.1192) → c=[0.8808; 0.1192].</div>
 
-<h2>28. Mô hình ngôn ngữ (LM)</h2>
+<h2>29. Mô hình ngôn ngữ (LM)</h2>
 <div class="f">
 <div>P(w₁…w_T) = ∏ₜ P(wₜ | w₁…wₜ₋₁)</div>
 <div>Bigram (MLE): P(w | v) = count(v,w) / count(v)  · Laplace: (count(v,w)+1)/(count(v)+V)</div>
@@ -383,16 +400,16 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 <div class="page" id="p4">
 <h1>TỜ 4/4 — Bảng tra số, lý thuyết, checklist, CRISP-DM, ma trận nhầm lẫn <small>(σ′ = σ(1−σ); σ(−x)=1−σ(x); tanh(−x)=−tanh x)</small></h1>
 
-<h2>29. Bảng tra eˣ, σ, tanh (x ≥ 0)</h2>
+<h2>30. Bảng tra eˣ, σ, tanh (x ≥ 0)</h2>
 <table class='num'><tr><th>x</th><th>eˣ</th><th>e⁻ˣ</th><th>σ(x)</th><th>σ(−x)</th><th>σ′(x)</th><th>tanh x</th><th>1−tanh²</th></tr><tr><td><b>0.0</b></td><td>1.0000</td><td>1.0000</td><td>0.5000</td><td>0.5000</td><td>0.2500</td><td>0.0000</td><td>1.0000</td></tr><tr><td><b>0.1</b></td><td>1.1052</td><td>0.9048</td><td>0.5250</td><td>0.4750</td><td>0.2494</td><td>0.0997</td><td>0.9901</td></tr><tr><td><b>0.2</b></td><td>1.2214</td><td>0.8187</td><td>0.5498</td><td>0.4502</td><td>0.2475</td><td>0.1974</td><td>0.9610</td></tr><tr><td><b>0.3</b></td><td>1.3499</td><td>0.7408</td><td>0.5744</td><td>0.4256</td><td>0.2445</td><td>0.2913</td><td>0.9151</td></tr><tr><td><b>0.4</b></td><td>1.4918</td><td>0.6703</td><td>0.5987</td><td>0.4013</td><td>0.2403</td><td>0.3799</td><td>0.8556</td></tr><tr><td><b>0.5</b></td><td>1.6487</td><td>0.6065</td><td>0.6225</td><td>0.3775</td><td>0.2350</td><td>0.4621</td><td>0.7864</td></tr><tr><td><b>0.6</b></td><td>1.8221</td><td>0.5488</td><td>0.6457</td><td>0.3543</td><td>0.2288</td><td>0.5370</td><td>0.7116</td></tr><tr><td><b>0.7</b></td><td>2.0138</td><td>0.4966</td><td>0.6682</td><td>0.3318</td><td>0.2217</td><td>0.6044</td><td>0.6347</td></tr><tr><td><b>0.8</b></td><td>2.2255</td><td>0.4493</td><td>0.6900</td><td>0.3100</td><td>0.2139</td><td>0.6640</td><td>0.5591</td></tr><tr><td><b>0.9</b></td><td>2.4596</td><td>0.4066</td><td>0.7109</td><td>0.2891</td><td>0.2055</td><td>0.7163</td><td>0.4869</td></tr><tr><td><b>1.0</b></td><td>2.7183</td><td>0.3679</td><td>0.7311</td><td>0.2689</td><td>0.1966</td><td>0.7616</td><td>0.4200</td></tr><tr><td><b>1.1</b></td><td>3.0042</td><td>0.3329</td><td>0.7503</td><td>0.2497</td><td>0.1874</td><td>0.8005</td><td>0.3592</td></tr><tr><td><b>1.2</b></td><td>3.3201</td><td>0.3012</td><td>0.7685</td><td>0.2315</td><td>0.1779</td><td>0.8337</td><td>0.3050</td></tr><tr><td><b>1.3</b></td><td>3.6693</td><td>0.2725</td><td>0.7858</td><td>0.2142</td><td>0.1683</td><td>0.8617</td><td>0.2574</td></tr><tr><td><b>1.4</b></td><td>4.0552</td><td>0.2466</td><td>0.8022</td><td>0.1978</td><td>0.1587</td><td>0.8854</td><td>0.2162</td></tr><tr><td><b>1.5</b></td><td>4.4817</td><td>0.2231</td><td>0.8176</td><td>0.1824</td><td>0.1491</td><td>0.9051</td><td>0.1807</td></tr><tr><td><b>1.6</b></td><td>4.9530</td><td>0.2019</td><td>0.8320</td><td>0.1680</td><td>0.1398</td><td>0.9217</td><td>0.1505</td></tr><tr><td><b>1.7</b></td><td>5.4739</td><td>0.1827</td><td>0.8455</td><td>0.1545</td><td>0.1306</td><td>0.9354</td><td>0.1250</td></tr><tr><td><b>1.8</b></td><td>6.0496</td><td>0.1653</td><td>0.8581</td><td>0.1419</td><td>0.1217</td><td>0.9468</td><td>0.1036</td></tr><tr><td><b>1.9</b></td><td>6.6859</td><td>0.1496</td><td>0.8699</td><td>0.1301</td><td>0.1132</td><td>0.9562</td><td>0.0856</td></tr><tr><td><b>2.0</b></td><td>7.3891</td><td>0.1353</td><td>0.8808</td><td>0.1192</td><td>0.1050</td><td>0.9640</td><td>0.0707</td></tr><tr><td><b>2.1</b></td><td>8.1662</td><td>0.1225</td><td>0.8909</td><td>0.1091</td><td>0.0972</td><td>0.9705</td><td>0.0582</td></tr><tr><td><b>2.2</b></td><td>9.0250</td><td>0.1108</td><td>0.9002</td><td>0.0998</td><td>0.0898</td><td>0.9757</td><td>0.0479</td></tr><tr><td><b>2.3</b></td><td>9.9742</td><td>0.1003</td><td>0.9089</td><td>0.0911</td><td>0.0828</td><td>0.9801</td><td>0.0394</td></tr><tr><td><b>2.4</b></td><td>11.0232</td><td>0.0907</td><td>0.9168</td><td>0.0832</td><td>0.0763</td><td>0.9837</td><td>0.0324</td></tr><tr><td><b>2.5</b></td><td>12.1825</td><td>0.0821</td><td>0.9241</td><td>0.0759</td><td>0.0701</td><td>0.9866</td><td>0.0266</td></tr><tr><td><b>2.6</b></td><td>13.4637</td><td>0.0743</td><td>0.9309</td><td>0.0691</td><td>0.0644</td><td>0.9890</td><td>0.0218</td></tr><tr><td><b>2.7</b></td><td>14.8797</td><td>0.0672</td><td>0.9370</td><td>0.0630</td><td>0.0590</td><td>0.9910</td><td>0.0179</td></tr><tr><td><b>2.8</b></td><td>16.4446</td><td>0.0608</td><td>0.9427</td><td>0.0573</td><td>0.0540</td><td>0.9926</td><td>0.0147</td></tr><tr><td><b>2.9</b></td><td>18.1741</td><td>0.0550</td><td>0.9478</td><td>0.0522</td><td>0.0494</td><td>0.9940</td><td>0.0120</td></tr><tr><td><b>3.0</b></td><td>20.0855</td><td>0.0498</td><td>0.9526</td><td>0.0474</td><td>0.0452</td><td>0.9951</td><td>0.0099</td></tr></table>
 <table class='num'><tr><th>x</th><th>eˣ</th><th>σ(x)</th><th>tanh x</th></tr><tr><td><b>3.5</b></td><td>33.115</td><td>0.9707</td><td>0.9982</td></tr><tr><td><b>4</b></td><td>54.598</td><td>0.9820</td><td>0.9993</td></tr><tr><td><b>4.5</b></td><td>90.017</td><td>0.9890</td><td>0.9998</td></tr><tr><td><b>5</b></td><td>148.413</td><td>0.9933</td><td>0.9999</td></tr><tr><td><b>6</b></td><td>403.429</td><td>0.9975</td><td>1.0000</td></tr></table>
 <p class="small">Nội suy tuyến tính giữa 2 dòng: f(x) ≈ f(a) + (x−a)/(0.1)·[f(a+0.1) − f(a)]. Giá trị âm: σ(−0.095) = 1 − σ(0.095) ≈ 0.476.</p>
 
-<h2>30. Bảng −ln p (dùng cho BCE/CE)</h2>
+<h2>31. Bảng −ln p (dùng cho BCE/CE)</h2>
 <table class='num ln'><tr><th>p</th><th>+.00</th><th>+.01</th><th>+.02</th><th>+.03</th><th>+.04</th><th>+.05</th><th>+.06</th><th>+.07</th><th>+.08</th><th>+.09</th></tr><tr><th>0.0</th><td>–</td><td>4.605</td><td>3.912</td><td>3.507</td><td>3.219</td><td>2.996</td><td>2.813</td><td>2.659</td><td>2.526</td><td>2.408</td></tr><tr><th>0.1</th><td>2.303</td><td>2.207</td><td>2.120</td><td>2.040</td><td>1.966</td><td>1.897</td><td>1.833</td><td>1.772</td><td>1.715</td><td>1.661</td></tr><tr><th>0.2</th><td>1.609</td><td>1.561</td><td>1.514</td><td>1.470</td><td>1.427</td><td>1.386</td><td>1.347</td><td>1.309</td><td>1.273</td><td>1.238</td></tr><tr><th>0.3</th><td>1.204</td><td>1.171</td><td>1.139</td><td>1.109</td><td>1.079</td><td>1.050</td><td>1.022</td><td>0.994</td><td>0.968</td><td>0.942</td></tr><tr><th>0.4</th><td>0.916</td><td>0.892</td><td>0.868</td><td>0.844</td><td>0.821</td><td>0.799</td><td>0.777</td><td>0.755</td><td>0.734</td><td>0.713</td></tr><tr><th>0.5</th><td>0.693</td><td>0.673</td><td>0.654</td><td>0.635</td><td>0.616</td><td>0.598</td><td>0.580</td><td>0.562</td><td>0.545</td><td>0.528</td></tr><tr><th>0.6</th><td>0.511</td><td>0.494</td><td>0.478</td><td>0.462</td><td>0.446</td><td>0.431</td><td>0.416</td><td>0.400</td><td>0.386</td><td>0.371</td></tr><tr><th>0.7</th><td>0.357</td><td>0.342</td><td>0.329</td><td>0.315</td><td>0.301</td><td>0.288</td><td>0.274</td><td>0.261</td><td>0.248</td><td>0.236</td></tr><tr><th>0.8</th><td>0.223</td><td>0.211</td><td>0.198</td><td>0.186</td><td>0.174</td><td>0.163</td><td>0.151</td><td>0.139</td><td>0.128</td><td>0.117</td></tr><tr><th>0.9</th><td>0.105</td><td>0.094</td><td>0.083</td><td>0.073</td><td>0.062</td><td>0.051</td><td>0.041</td><td>0.030</td><td>0.020</td><td>0.010</td></tr></table>
 <p class="small">Hàng = phần mười, cột = phần trăm. VD −ln 0.72 → hàng 0.7, cột +.02 = 0.329. ln(ab)=ln a+ln b; −ln(1−p) tra tại 1−p. ln 2=0.6931, ln 3=1.0986, ln 10=2.3026, e=2.71828.</p>
 
-<h2>31. Mẫu trả lời lý thuyết / nhận xét</h2>
+<h2>32. Mẫu trả lời lý thuyết / nhận xét</h2>
 <ul>
 <li><b>Gradient sigmoid nhỏ hơn tuyến tính?</b> Chain rule thêm thừa số σ′(z)=ŷ(1−ŷ) ≤ 0.25 ⇒ mỗi số hạng bị nhân ≤ 0.25 (M01: −5.17 vs −22.67). Khi ŷ→0 hoặc 1: σ′→0 (bão hòa) ⇒ gradient triệt tiêu, học chậm.</li>
 <li><b>Trường hợp nào hội tụ nhanh hơn?</b> Tuyến tính (MSE 27.67→21.87 so với 22.92→22.60 sau 1 bước; tuyến tính hội tụ về w=2, b=1, MSE→0).</li>
@@ -408,7 +425,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 <li><b>Ngưỡng quyết định</b>: p ≥ 0.5 → 1 (hoặc ngưỡng đề cho, VD 0.7). Hạ ngưỡng ↑ recall, ↓ precision.</li>
 </ul>
 
-<h2>32. Checklist trước khi nộp</h2>
+<h2>33. Checklist trước khi nộp</h2>
 <ul class="small">
 <li>☐ Kích thước ∂L/∂W = kích thước W? ∂L/∂b = kích thước b?</li>
 <li>☐ Dùng đúng e = ŷ − y; dấu của gradient; update là <b>trừ</b> η·g.</li>
@@ -420,7 +437,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 <li>☐ Ghi đơn vị/nhãn kết luận rõ ràng (lớp 0/1, có cảnh báo hay không).</li>
 </ul>
 
-<h2>33. Thêm mẫu trả lời</h2>
+<h2>34. Thêm mẫu trả lời</h2>
 <ul class="small">
 <li><b>Train/val/test</b>: train để học, validation để chọn siêu tham số/early stopping, test chỉ đánh giá 1 lần cuối. Dữ liệu thời gian → chia theo thời gian.</li>
 <li><b>Ma trận nhầm lẫn</b>: hàng = thực tế, cột = dự đoán; TP (1→1), FN (1→0), FP (0→1), TN (0→0).</li>
@@ -429,7 +446,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </ul>
 <div class="warn"><b>Lỗi đã gặp trong bài M (đừng lặp lại):</b> M02-d ghi b⁽¹⁾_mới=[0.05; 2] — đúng là [0.05; <b>−2</b>]; M03-A5 ghi ∂L/∂b = 9.64 — đúng là <b>−9.64</b> (cập nhật vẫn đúng). Luôn chép dấu cẩn thận.</div>
 
-<h2>34. CRISP-DM &amp; ma trận nhầm lẫn</h2>
+<h2>35. CRISP-DM &amp; ma trận nhầm lẫn</h2>
 <table>
 <tr><th>#</th><th>Bước</th><th>Vai trò</th></tr>
 <tr><td>1</td><td>Business Understanding</td><td>xác định mục tiêu kinh doanh → mục tiêu ML, tiêu chí thành công</td></tr>

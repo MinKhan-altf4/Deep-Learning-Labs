@@ -48,21 +48,21 @@ HTML = r"""<!DOCTYPE html>
 <style>
 @page { size: A4; margin: 6mm 6mm 6mm 6mm; }
 * { box-sizing: border-box; }
-body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.56pt; line-height: 1.22; overflow-wrap: break-word; margin: 0; color:#111; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.13pt; line-height: 1.22; overflow-wrap: break-word; margin: 0; color:#111; }
 .page { width: 198mm; height: 284.5mm; column-count: 3; column-gap: 3mm; column-rule: 0.3pt solid #bbb;
         column-fill: auto; page-break-after: always; overflow: hidden; }
 .page:last-child { page-break-after: auto; }
-h1 { column-span: all; font-size: 10.58pt; margin: 0 0 1.5mm 0; padding: 1mm 2mm; background:#1f3a5f; color:#fff; }
-h1 small { font-weight: normal; font-size: 7.82pt; }
-h2 { font-size: 9.20pt; margin: 1.6mm 0 0.6mm 0; padding: 0.4mm 1.2mm; background:#dbe7f5; border-left: 2.2pt solid #1f3a5f; break-after: avoid; }
-h3 { font-size: 8.56pt; margin: 1mm 0 0.3mm 0; color:#1f3a5f; break-after: avoid; }
+h1 { column-span: all; font-size: 10.05pt; margin: 0 0 1.5mm 0; padding: 1mm 2mm; background:#1f3a5f; color:#fff; }
+h1 small { font-weight: normal; font-size: 7.43pt; }
+h2 { font-size: 8.74pt; margin: 1.6mm 0 0.6mm 0; padding: 0.4mm 1.2mm; background:#dbe7f5; border-left: 2.2pt solid #1f3a5f; break-after: avoid; }
+h3 { font-size: 8.13pt; margin: 1mm 0 0.3mm 0; color:#1f3a5f; break-after: avoid; }
 p { margin: 0.4mm 0; }
 ul, ol { margin: 0.3mm 0 0.5mm 0; padding-left: 3.3mm; }
 li { margin: 0.1mm 0; }
-.f { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 9.02pt; background:#f6f6f6;
+.f { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 8.57pt; background:#f6f6f6;
      border:0.3pt solid #ddd; padding: 0.5mm 1mm; margin: 0.5mm 0; break-inside: avoid; }
 .f div { margin: 0.15mm 0; }
-.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 9.02pt; }
+.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 8.57pt; }
 .warn { background:#fff3d6; border-left: 2pt solid #e0a100; padding: 0.4mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
 .ex, .f { overflow-wrap: anywhere; }
 #p4 { column-count: 2; }
@@ -71,10 +71,10 @@ table.num td, table.num th { white-space: nowrap; overflow-wrap: normal; }
 table { border-collapse: collapse; width: 100%; margin: 0.5mm 0; break-inside: avoid; }
 td, th { border: 0.3pt solid #999; padding: 0.15mm 0.6mm; vertical-align: top; }
 th { background: #eef2f7; }
-table.num td, table.num th { text-align: right; font-size: 7.36pt; padding: 0 0.6mm; font-variant-numeric: tabular-nums; }
-table.ln td, table.ln th { font-size: 6.72pt; padding: 0 0.3mm; }
+table.num td, table.num th { text-align: right; font-size: 6.99pt; padding: 0 0.6mm; font-variant-numeric: tabular-nums; }
+table.ln td, table.ln th { font-size: 6.38pt; padding: 0 0.3mm; }
 b.k { color:#b00020; }
-.small { font-size: 7.73pt; }
+.small { font-size: 7.34pt; }
 </style></head><body>
 
 <!-- =========================== TRANG 1 =========================== -->
@@ -186,11 +186,7 @@ Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.1
 </table>
 <p class="small"><b>XOR không tách tuyến tính</b> ⇒ 1 perceptron không giải được, cần MLP (tầng ẩn). MLP hàm bước: tính lần lượt neuron 1 → 2 → 3, mỗi neuron sᵢ = Σwx + b rồi τ. XOR(1,1): n₁=1, n₂=1 → s=−0.5 → 0.</p>
 <div class="ex"><b>Đề cũ 2.2</b> w₀=(−0.5,1), b₀=0.5: s=−0.5x₁+x₂+0.5; biên x₂=0.5x₁−0.5 qua (1,0),(0,−0.5). a(0,0): s=0.5→+1 ✗; b(0,1): 1.5→+1 ✗; c(1,0): 0→+1 ✗; d(1,1): 1→+1 ✓ (t=−1,−1,−1,+1). J = 0.5+1.5+0 = 2.0.</div>
-</div>
 
-<!-- =========================== TRANG 2 =========================== -->
-<div class="page" id="p2">
-<h1>TỜ 2/4 — Perceptron→MLP: tham số, lan truyền thuận/ngược; CNN <small>(M02, M03-B2, M04, M05-B3)</small></h1>
 <h2>6. Thuật ngữ, chuẩn hóa, optimizer</h2>
 <ul>
 <li><b>Epoch</b> = 1 lượt qua toàn bộ N mẫu; <b>iteration</b> = 1 lần cập nhật; số iteration/epoch = ⌈N/B⌉.</li>
@@ -204,6 +200,11 @@ Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.1
 <div>Bước 1 của Adam: m̂=g, v̂=g² ⇒ bước ≈ η·sign(g)</div>
 </div>
 <p class="small"><b>Khởi tạo</b>: 1 neuron khởi tạo 0 được (M01), nhưng MLP mà mọi trọng số = 0 thì các neuron ẩn đối xứng, học giống hệt nhau → dùng khởi tạo ngẫu nhiên nhỏ (Xavier cho tanh/sigmoid, He cho ReLU).</p>
+</div>
+
+<!-- =========================== TRANG 2 =========================== -->
+<div class="page" id="p2">
+<h1>TỜ 2/4 — MLP: tham số, lan truyền thuận/ngược, đồ thị tính toán <small>(M02, M03-B2, M04, M05-B3)</small></h1>
 
 
 <h2>6. Kiến trúc &amp; kích thước</h2>
@@ -278,6 +279,44 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </div>
 <div class="ex">ŷ=0.67524, y=1: L=−ln 0.67524=0.3927; δ⁽²⁾=−0.32476 · h=[0.97;0;0;0] → ∂W⁽²⁾=[−0.3150,0,0,0], ∂b⁽²⁾=−0.3248 · W⁽²⁾=[0.6,−0.4,0.2,0.5], mask=[1,0,0,0] → δ⁽¹⁾=[−0.1949;0;0;0] · x=[1.2;−0.7;0.3] → hàng 1 của ∂W⁽¹⁾=[−0.2338, 0.1364, −0.0585], các hàng khác 0; ∂b⁽¹⁾=[−0.1949;0;0;0].</div>
 
+<h2>G. Đồ thị tính toán (computation graph)</h2>
+<ul class="small">
+<li><b>Nút biến</b> (hộp): đầu vào x, tham số W, b, và mọi kết quả trung gian; <b>nút phép toán</b> (tròn): ×, +, flatten, ReLU, softmax…</li>
+<li>Mũi tên theo chiều tính <b>xuôi</b>; ghi <b>kích thước</b> cạnh mỗi biến; tham số (W, b) là lá đi vào phép toán.</li>
+<li>Mỗi dòng công thức = 1 nút phép toán + 1 nút kết quả.</li>
+</ul>
+<div class="ex"><b>Đề 3.2</b> (n = flatten(x), m = W⁽¹⁾n + b⁽¹⁾, h = ReLU(m), z = W⁽²⁾h + b⁽²⁾, y = softmax(z); H = số neuron ẩn):<svg viewBox="0 0 260 172" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Cambria, serif"><defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs><rect x="4.0" y="26" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="22" y="37.5" text-anchor="middle" font-size="9" font-style="italic">x</text><text x="22" y="50" text-anchor="middle" font-size="6.5" fill="#444">10×10</text><line x1="40" y1="34" x2="58" y2="34" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><ellipse cx="80" cy="34" rx="21.0" ry="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="80" y="37" text-anchor="middle" font-size="7.5">flatten</text><line x1="101" y1="34" x2="117" y2="34" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="117.0" y="26" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="135" y="37.5" text-anchor="middle" font-size="9" font-style="italic">n</text><text x="135" y="50" text-anchor="middle" font-size="6.5" fill="#444">100×1</text><line x1="153" y1="34" x2="183" y2="34" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="192" cy="34" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="192" y="37.5" text-anchor="middle" font-size="10">×</text><rect x="172.0" y="2" width="40" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="192" y="13.5" text-anchor="middle" font-size="9" font-style="italic">W⁽¹⁾</text><line x1="192" y1="18" x2="192" y2="26" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><text x="226" y="13" font-size="6.5" fill="#444">H×100</text><path d="M192,42 L192,64 L22,64 L22,84" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="22" cy="92" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="22" y="95.5" text-anchor="middle" font-size="10">+</text><rect x="37.0" y="60" width="30" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="52" y="71.5" text-anchor="middle" font-size="9" font-style="italic">b⁽¹⁾</text><text x="70" y="71.5" text-anchor="start" font-size="6.5" fill="#444">H×1</text><path d="M52,76 L52,82 L28,87" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><line x1="30" y1="92" x2="66" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="66.0" y="84" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="84" y="95.5" text-anchor="middle" font-size="9" font-style="italic">m</text><text x="84" y="108" text-anchor="middle" font-size="6.5" fill="#444">H×1</text><line x1="102" y1="92" x2="116" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><ellipse cx="134" cy="92" rx="17.0" ry="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="134" y="95" text-anchor="middle" font-size="7.5">ReLU</text><line x1="151" y1="92" x2="165" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="165.0" y="84" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="183" y="95.5" text-anchor="middle" font-size="9" font-style="italic">h</text><text x="183" y="108" text-anchor="middle" font-size="6.5" fill="#444">H×1</text><line x1="201" y1="92" x2="222" y2="92" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="231" cy="92" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="231" y="95.5" text-anchor="middle" font-size="10">×</text><rect x="211.0" y="60" width="40" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="231" y="71.5" text-anchor="middle" font-size="9" font-style="italic">W⁽²⁾</text><line x1="231" y1="76" x2="231" y2="84" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><text x="216" y="110" font-size="6.5" fill="#444">10×H</text><path d="M231,100 L231,122 L22,122 L22,142" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><circle cx="22" cy="150" r="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="22" y="153.5" text-anchor="middle" font-size="10">+</text><rect x="37.0" y="118" width="30" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="52" y="129.5" text-anchor="middle" font-size="9" font-style="italic">b⁽²⁾</text><text x="70" y="129.5" text-anchor="start" font-size="6.5" fill="#444">10×1</text><path d="M52,134 L52,140 L28,145" fill="none" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><line x1="30" y1="150" x2="66" y2="150" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="66.0" y="142" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="84" y="153.5" text-anchor="middle" font-size="9" font-style="italic">z</text><text x="84" y="166" text-anchor="middle" font-size="6.5" fill="#444">10×1</text><line x1="102" y1="150" x2="118" y2="150" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><ellipse cx="144" cy="150" rx="25.0" ry="8" fill="#fff3d6" stroke="#b07800" stroke-width="0.7"/><text x="144" y="153" text-anchor="middle" font-size="7.5">softmax</text><line x1="169" y1="150" x2="187" y2="150" stroke="#333" stroke-width="0.7" marker-end="url(#ah)"/><rect x="187.0" y="142" width="36" height="16" rx="2" fill="#dbe7f5" stroke="#1f3a5f" stroke-width="0.7"/><text x="205" y="153.5" text-anchor="middle" font-size="9" font-style="italic">y</text><text x="205" y="166" text-anchor="middle" font-size="6.5" fill="#444">10×1 (Σ=1)</text></svg>
+<span class="small">Đề in nhầm y = softmax(x): đúng là softmax(z). Số tham số = 100H + H + 10H + 10.</span></div>
+<div class="f">
+<div><b>Lan truyền ngược trên đồ thị</b>: đi ngược từ L, tại mỗi nút:</div>
+<div>gradient vào = gradient từ trên (upstream) × đạo hàm cục bộ (local)</div>
+<div>Nút có nhiều nhánh ra ⇒ <b>cộng</b> các gradient lại</div>
+<div><b>+</b>: chia đều gradient cho mọi đầu vào · <b>×</b> (a·b): ∂/∂a = upstream·b, ∂/∂b = upstream·a (“đổi chéo”) · <b>max</b>: chỉ nhánh lớn nhất nhận gradient</div>
+</div>
+<div class="ex"><b>VD</b> f = (x + y)·z, x=−2, y=5, z=−4: q = x+y = 3, f = q·z = −12. Ngược: ∂f/∂f = 1 → ∂f/∂z = q = 3, ∂f/∂q = z = −4 → ∂f/∂x = ∂f/∂y = −4·1 = −4.</div>
+
+<h2>15. Embedding, Dropout, BatchNorm</h2>
+<ul>
+<li><b>Embedding</b> E ∈ ℝ^(V×d): e(w) = hàng của E = one-hotᵀ·E. Số tham số = V·d. Bag-of-embeddings: x = (1/T)Σ e(wₜ).</li>
+<li><b>Dropout</b> (p): lúc train tắt ngẫu nhiên neuron với xác suất p, nhân phần còn lại với 1/(1−p) (inverted dropout); lúc test giữ nguyên ⇒ chống overfitting.</li>
+<li><b>BatchNorm</b>: x̂ = (x−μ_B)/√(σ²_B+ε), y = γx̂+β ⇒ ổn định, train nhanh hơn, cho phép η lớn hơn.</li>
+<li><b>Early stopping</b>: dừng khi loss validation không giảm sau k epoch.</li>
+</ul>
+
+<h2>16. Kiểm tra nhanh kích thước</h2>
+<table>
+<tr><th>Đại lượng</th><th>Kích thước</th></tr>
+<tr><td>x (1 mẫu)</td><td>n₀×1</td></tr>
+<tr><td>W⁽ˡ⁾ · ∂L/∂W⁽ˡ⁾</td><td>nₗ×nₗ₋₁</td></tr>
+<tr><td>b⁽ˡ⁾, z⁽ˡ⁾, a⁽ˡ⁾, δ⁽ˡ⁾</td><td>nₗ×1</td></tr>
+<tr><td>Batch X (B mẫu, dạng hàng)</td><td>B×n₀ → Z = XWᵀ + bᵀ</td></tr>
+<tr><td>Softmax ŷ, one-hot y</td><td>K×1</td></tr>
+</table>
+</div>
+
+<!-- =========================== TRANG 3 =========================== -->
+<div class="page" id="p3">
+<h1>TỜ 3/4 — (CUỐI KỲ) CNN, RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
 <h2>C. CNN — kích thước, tham số, tính tay</h2>
 <div class="f">
 <div><b>O = ⌊(N + 2P − K)/S⌋ + 1</b>  (N: cạnh vào, K: kernel, P: padding, S: stride)</div>
@@ -301,28 +340,6 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 <tr><td>Dense 10 (softmax)</td><td>10</td><td>128·10+10=1 290</td></tr>
 </table>
 <p class="small"><b>Vì sao CNN</b>: kết nối cục bộ + chia sẻ trọng số ⇒ ít tham số hơn Dense rất nhiều; pooling giảm kích thước, bất biến dịch chuyển nhỏ; học đặc trưng phân cấp (cạnh → hình → vật). Transfer learning: dùng lại mạng đã huấn luyện, fine-tune tầng cuối.</p>
-</div>
-
-<!-- =========================== TRANG 3 =========================== -->
-<div class="page" id="p3">
-<h1>TỜ 3/4 — RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
-<h2>15. Embedding, Dropout, BatchNorm</h2>
-<ul>
-<li><b>Embedding</b> E ∈ ℝ^(V×d): e(w) = hàng của E = one-hotᵀ·E. Số tham số = V·d. Bag-of-embeddings: x = (1/T)Σ e(wₜ).</li>
-<li><b>Dropout</b> (p): lúc train tắt ngẫu nhiên neuron với xác suất p, nhân phần còn lại với 1/(1−p) (inverted dropout); lúc test giữ nguyên ⇒ chống overfitting.</li>
-<li><b>BatchNorm</b>: x̂ = (x−μ_B)/√(σ²_B+ε), y = γx̂+β ⇒ ổn định, train nhanh hơn, cho phép η lớn hơn.</li>
-<li><b>Early stopping</b>: dừng khi loss validation không giảm sau k epoch.</li>
-</ul>
-
-<h2>16. Kiểm tra nhanh kích thước</h2>
-<table>
-<tr><th>Đại lượng</th><th>Kích thước</th></tr>
-<tr><td>x (1 mẫu)</td><td>n₀×1</td></tr>
-<tr><td>W⁽ˡ⁾ · ∂L/∂W⁽ˡ⁾</td><td>nₗ×nₗ₋₁</td></tr>
-<tr><td>b⁽ˡ⁾, z⁽ˡ⁾, a⁽ˡ⁾, δ⁽ˡ⁾</td><td>nₗ×1</td></tr>
-<tr><td>Batch X (B mẫu, dạng hàng)</td><td>B×n₀ → Z = XWᵀ + bᵀ</td></tr>
-<tr><td>Softmax ŷ, one-hot y</td><td>K×1</td></tr>
-</table>
 
 <h2>14. RNN (vanilla, Elman)</h2>
 <div class="f">
