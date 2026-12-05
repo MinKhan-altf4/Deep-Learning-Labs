@@ -1,0 +1,500 @@
+# -*- coding: utf-8 -*-
+"""Sinh file cheatsheet_M01-M05.html (4 trang A4) từ nội dung các bài M01–M05.
+Chạy:  python build_cheatsheet.py   -> rồi in ra PDF bằng Edge/Chrome (A4, lề nhỏ, bỏ header/footer).
+"""
+import math, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sig = lambda x: 1 / (1 + math.exp(-x))
+f4 = lambda v: f"{v:.4f}"
+
+# ---------- Bảng giá trị ----------
+rows = []
+for k in range(0, 31):
+    x = k / 10
+    s = sig(x)
+    t = math.tanh(x)
+    rows.append(
+        f"<tr><td><b>{x:.1f}</b></td><td>{math.exp(x):.4f}</td><td>{math.exp(-x):.4f}</td>"
+        f"<td>{f4(s)}</td><td>{f4(1-s)}</td><td>{f4(s*(1-s))}</td><td>{f4(t)}</td><td>{f4(1-t*t)}</td></tr>"
+    )
+VALUE_TABLE = (
+    "<table class='num'><tr><th>x</th><th>eˣ</th><th>e⁻ˣ</th><th>σ(x)</th><th>σ(−x)</th>"
+    "<th>σ′(x)</th><th>tanh x</th><th>1−tanh²</th></tr>" + "".join(rows) + "</table>"
+)
+
+lnrows = []
+for a in range(0, 10):
+    cells = []
+    for b in range(0, 10):
+        p = (a * 10 + b) / 100
+        cells.append("<td>–</td>" if p == 0 else f"<td>{-math.log(p):.3f}</td>")
+    lnrows.append(f"<tr><th>{a/10:.1f}</th>" + "".join(cells) + "</tr>")
+LN_TABLE = (
+    "<table class='num ln'><tr><th>p</th>" + "".join(f"<th>+.0{b}</th>" for b in range(10)) + "</tr>"
+    + "".join(lnrows) + "</table>"
+)
+
+extra_rows = "".join(
+    f"<tr><td><b>{x}</b></td><td>{math.exp(x):.3f}</td><td>{f4(sig(x))}</td><td>{f4(math.tanh(x))}</td></tr>"
+    for x in [3.5, 4, 4.5, 5, 6]
+)
+EXTRA_TABLE = ("<table class='num'><tr><th>x</th><th>eˣ</th><th>σ(x)</th><th>tanh x</th></tr>"
+               + extra_rows + "</table>")
+
+HTML = r"""<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cheat sheet Học sâu – M01→M05</title>
+<style>
+@page { size: A4; margin: 6mm 6mm 6mm 6mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.56pt; line-height: 1.22; overflow-wrap: break-word; margin: 0; color:#111; }
+.page { width: 198mm; height: 284.5mm; column-count: 3; column-gap: 3mm; column-rule: 0.3pt solid #bbb;
+        column-fill: auto; page-break-after: always; overflow: hidden; }
+.page:last-child { page-break-after: auto; }
+h1 { column-span: all; font-size: 10.58pt; margin: 0 0 1.5mm 0; padding: 1mm 2mm; background:#1f3a5f; color:#fff; }
+h1 small { font-weight: normal; font-size: 7.82pt; }
+h2 { font-size: 9.20pt; margin: 1.6mm 0 0.6mm 0; padding: 0.4mm 1.2mm; background:#dbe7f5; border-left: 2.2pt solid #1f3a5f; break-after: avoid; }
+h3 { font-size: 8.56pt; margin: 1mm 0 0.3mm 0; color:#1f3a5f; break-after: avoid; }
+p { margin: 0.4mm 0; }
+ul, ol { margin: 0.3mm 0 0.5mm 0; padding-left: 3.3mm; }
+li { margin: 0.1mm 0; }
+.f { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 9.02pt; background:#f6f6f6;
+     border:0.3pt solid #ddd; padding: 0.5mm 1mm; margin: 0.5mm 0; break-inside: avoid; }
+.f div { margin: 0.15mm 0; }
+.m { font-family: "Cambria Math", Cambria, "Times New Roman", serif; font-size: 9.02pt; }
+.warn { background:#fff3d6; border-left: 2pt solid #e0a100; padding: 0.4mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
+.ex, .f { overflow-wrap: anywhere; }
+#p4 { column-count: 2; }
+table.num td, table.num th { white-space: nowrap; overflow-wrap: normal; }
+.ex { background:#eef7ee; border-left: 2pt solid #3a8a3a; padding: 0.4mm 1mm; margin: 0.6mm 0; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 0.5mm 0; break-inside: avoid; }
+td, th { border: 0.3pt solid #999; padding: 0.15mm 0.6mm; vertical-align: top; }
+th { background: #eef2f7; }
+table.num td, table.num th { text-align: right; font-size: 7.36pt; padding: 0 0.6mm; font-variant-numeric: tabular-nums; }
+table.ln td, table.ln th { font-size: 6.72pt; padding: 0 0.3mm; }
+b.k { color:#b00020; }
+.small { font-size: 7.73pt; }
+</style></head><body>
+
+<!-- =========================== TRANG 1 =========================== -->
+<div class="page" id="p1">
+<h1>CHEAT SHEET HỌC SÂU (M01→M05) — Phạm Trần Minh Khang · 3123411143 · DCT123C3 <small>| tờ 1/4: quy trình làm bài, hàm kích hoạt, loss, GD/SGD, perceptron</small></h1>
+
+<h2>0. Quy trình làm 1 bài tính tay (luôn theo thứ tự)</h2>
+<ol>
+<li><b>Ghi kích thước</b> mọi vector/ma trận (x, W, b, z, a, ŷ). Kiểm tra W⁽ˡ⁾ là (n_out × n_in).</li>
+<li><b>Forward</b> lập bảng: z = Wx + b → a = f(z) → … → ŷ. Ghi cả z (cần cho đạo hàm).</li>
+<li><b>Loss</b>: đúng công thức đề cho (có ½ không? chia N không?).</li>
+<li><b>δ đầu ra</b> = ∂L/∂z_out (xem mục 3).</li>
+<li><b>Backward</b>: ∂L/∂W = δ·aᵀ(tầng trước), ∂L/∂b = δ, truyền δ ngược.</li>
+<li><b>Cập nhật đồng thời</b>: θ ← θ − η·∂L/∂θ (tính hết gradient bằng tham số CŨ rồi mới cập nhật).</li>
+<li><b>Kiểm tra</b>: forward lại → loss phải giảm; ghi kết luận (ngưỡng 0.5 → lớp 0/1, argmax → lớp).</li>
+<li>Trả lời phần “nhận xét/giải thích” bằng mẫu ở tờ 4.</li>
+</ol>
+<div class="warn"><b>Bẫy dấu:</b> e = ŷ − y (âm khi dự đoán thấp) ⇒ gradient âm ⇒ θ <b>tăng</b> (trừ cho số âm). θ_mới = θ − η·g = θ + η·|g| khi g&lt;0.</div>
+
+<h2>1. Hàm kích hoạt &amp; đạo hàm</h2>
+<table>
+<tr><th>Hàm</th><th>f(z)</th><th>f′(z)</th><th>Miền ra / dùng khi</th></tr>
+<tr><td>Identity</td><td class="m">z</td><td class="m">1</td><td>(−∞,∞) · hồi quy</td></tr>
+<tr><td>Sigmoid σ</td><td class="m">1/(1+e⁻ᶻ)</td><td class="m">σ(1−σ) = ŷ(1−ŷ) ≤ 0.25</td><td>(0,1) · nhị phân, cổng LSTM</td></tr>
+<tr><td>tanh</td><td class="m">(eᶻ−e⁻ᶻ)/<br>(eᶻ+e⁻ᶻ)</td><td class="m">1 − tanh²z ≤ 1</td><td>(−1,1) · RNN/LSTM</td></tr>
+<tr><td>ReLU</td><td class="m">max(0,z)</td><td class="m">1 nếu z&gt;0; 0 nếu z≤0</td><td>[0,∞) · tầng ẩn</td></tr>
+<tr><td>Softmax</td><td class="m">e^{z_k}/<br>Σⱼe^{z_j}</td><td class="m">(với CE) ŷ − y</td><td>phân phối K lớp, Σ=1</td></tr>
+</table>
+<div class="f">
+<div>σ(0)=0.5 · σ(−z)=1−σ(z) · tanh(−z)=−tanh z · tanh(0)=0 · σ′(0)=0.25 (max)</div>
+<div>Chứng minh σ′: σ=(1+e⁻ᶻ)⁻¹ ⇒ σ′ = e⁻ᶻ/(1+e⁻ᶻ)² = σ·(1−σ)</div>
+<div>tanh(z) = 2σ(2z) − 1 · Softmax ổn định: trừ max(z) trước khi lấy e mũ (kết quả không đổi)</div>
+</div>
+<p class="small">ReLU′(0): quy ước = 0 (M05 dùng ReLU(0)=0). Nếu z≤0 ⇒ neuron “chết” tại mẫu đó: δ=0, hàng tương ứng của ∂L/∂W bằng 0.</p>
+
+<h2>2. Chọn tầng ra + hàm mất mát</h2>
+<table>
+<tr><th>Bài toán</th><th>Tầng ra</th><th>Loss</th></tr>
+<tr><td>Hồi quy (y ∈ ℝ, có thể âm)</td><td>1 neuron, identity</td><td>MSE (MAE/Huber nếu ngoại lai)</td></tr>
+<tr><td>Nhị phân (spam?)</td><td>1 neuron, sigmoid → P(y=1)</td><td>BCE</td></tr>
+<tr><td>K lớp loại trừ</td><td>K neuron, softmax</td><td>Categorical CE (one-hot)</td></tr>
+<tr><td>Đa nhãn (nhiều nhãn cùng đúng)</td><td>K sigmoid độc lập</td><td>Tổng K BCE</td></tr>
+<tr><td>Đa nhiệm (M05-B1)</td><td>2 đầu: identity + sigmoid</td><td>L = L_MSE + λ·L_BCE</td></tr>
+</table>
+<div class="f">
+<div><b>MSE</b>: L = (1/N)Σ(ŷᵢ−yᵢ)² · (1 mẫu) L = (ŷ−y)² <i>hoặc</i> ½(ŷ−y)²</div>
+<div><b>BCE</b>: L = −[y·ln ŷ + (1−y)·ln(1−ŷ)] → y=1: −ln ŷ ; y=0: −ln(1−ŷ)</div>
+<div><b>CE</b>: L = −Σₖ yₖ ln ŷₖ = −ln ŷ_(lớp đúng)</div>
+<div><b>MAE</b> = (1/N)Σ|ŷ−y| · <b>RMSE</b> = √MSE · <b>R²</b> = 1 − Σ(y−ŷ)²/Σ(y−ȳ)²</div>
+</div>
+<div class="warn"><b>Không dùng sigmoid/ReLU cho hồi quy</b> khi y có thể âm hoặc &gt;1: sigmoid ép về (0,1), ReLU cắt giá trị âm. VD y=3,5,7 → sigmoid tiệm cận 1, MSE không xuống dưới (2²+4²+6²)/3 = 18.67.</div>
+
+<h2>3. δ đầu ra = ∂L/∂z_out (công thức “vàng”)</h2>
+<table>
+<tr><th>Tầng ra + Loss</th><th>δ = ∂L/∂z</th></tr>
+<tr><td>identity + ½(ŷ−y)²</td><td class="m"><b>ŷ − y</b></td></tr>
+<tr><td>identity + (ŷ−y)²</td><td class="m"><b>2(ŷ − y)</b></td></tr>
+<tr><td>identity + MSE trung bình N mẫu</td><td class="m">(2/N)(ŷᵢ − yᵢ) mỗi mẫu</td></tr>
+<tr><td>sigmoid + MSE (y−ŷ)²</td><td class="m"><b>2(ŷ−y)·ŷ(1−ŷ)</b> ← có thêm σ′</td></tr>
+<tr><td>sigmoid + BCE</td><td class="m"><b>ŷ − y</b> (σ′ triệt tiêu)</td></tr>
+<tr><td>softmax + CE (one-hot)</td><td class="m"><b>ŷ − y</b> (vector K×1)</td></tr>
+</table>
+<p class="small">Lớp đúng có δ âm → gradient descent kéo logit lớp đúng lên, các lớp còn lại δ dương → bị đẩy xuống.</p>
+
+<h2>4. Một neuron: Batch GD (M01)</h2>
+<div class="f">
+<div>ŷᵢ = wxᵢ + b,  eᵢ = ŷᵢ − yᵢ,  L = MSE = (1/N)Σeᵢ²</div>
+<div><b>∂L/∂w = (2/N)Σ eᵢxᵢ</b>    <b>∂L/∂b = (2/N)Σ eᵢ</b></div>
+<div>Sigmoid: ŷᵢ = σ(wxᵢ+b) ⇒ ∂L/∂w = (2/N)Σ eᵢ·ŷᵢ(1−ŷᵢ)·xᵢ ;  ∂L/∂b = (2/N)Σ eᵢ·ŷᵢ(1−ŷᵢ)</div>
+<div>w ← w − η·∂L/∂w ,  b ← b − η·∂L/∂b  (1 lần cập nhật / epoch)</div>
+</div>
+<p><b>Bảng mẫu:</b> i | xᵢ | yᵢ | ŷᵢ | eᵢ | eᵢ² | eᵢxᵢ | (σ′ᵢ) | eᵢσ′ᵢ | eᵢσ′ᵢxᵢ → dòng TỔNG.</p>
+<div class="ex"><b>Đáp số mẫu</b> (1,3),(2,5),(3,7), w=b=0, η=0.01:<br>
+Tuyến tính: e=(−3,−5,−7), MSE=27.667, Σeᵢxᵢ=−34, Σe=−15 → g_w=−22.667, g_b=−10 → w=0.2267, b=0.1 (MSE→21.87).<br>
+Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.167, g_b=−2.25 → w=0.0517, b=0.0225 (MSE→22.60).</div>
+
+<h2>5. SGD (M03) &amp; so sánh</h2>
+<div class="f">
+<div>Mỗi bước 1 mẫu (xᵢ,yᵢ): L = eᵢ² ⇒ <b>∂L/∂w = 2eᵢxᵢ, ∂L/∂b = 2eᵢ</b></div>
+<div>(nếu L = ½e² ⇒ eᵢxᵢ và eᵢ) · Sigmoid: ∂L/∂w = 2e·ŷ(1−ŷ)·x</div>
+<div>Mini-batch B mẫu: gradient = (2/B)Σ_{i∈B} eᵢxᵢ</div>
+</div>
+<div class="ex"><b>Đáp số mẫu SGD</b> η=0.01: B1 (1,3): e=−3,L=9,g=(−6,−6) → w=b=0.06 · B2 (2,5): ŷ=0.18,e=−4.82,L=23.2324,g_w=−19.28,g_b=−9.64 → w=0.2528,b=0.1564 · B3 (3,7): ŷ=0.9148,e=−6.0852,L=37.0297,g_w=−36.5112,g_b=−12.1704 → w=0.6179,b=0.2781. Sigmoid mẫu (1,3): g=−1.25 → w=b=0.0125.</div>
+<table>
+<tr><th></th><th>Batch GD</th><th>SGD</th><th>Mini-batch</th></tr>
+<tr><td>Gradient</td><td>trung bình N mẫu</td><td>1 mẫu</td><td>B mẫu</td></tr>
+<tr><td>Cập nhật/epoch</td><td>1</td><td>N</td><td>N/B</td></tr>
+<tr><td>Quỹ đạo</td><td>mượt, ổn định</td><td>nhiễu, zigzag</td><td>trung gian</td></tr>
+<tr><td>Bộ nhớ/bước</td><td>lớn</td><td>rất nhỏ</td><td>vừa, tận dụng GPU</td></tr>
+</table>
+<p class="small">SGD nhiễu vì gradient 1 mẫu chỉ là ước lượng ngẫu nhiên của gradient thật. SGD có thể nhanh hơn (theo số epoch) khi dữ liệu lớn/các mẫu “đồng thuận” — VD sau 1 epoch SGD: w=0.618 so với Batch GD: w=0.227. Nhiễu còn giúp thoát cực tiểu nông/điểm yên ngựa.</p>
+
+
+<h2>P. Perceptron &amp; đường biên quyết định</h2>
+<div class="f">
+<div>s = wᵀx + b = w₁x₁ + w₂x₂ + b ;  y = τ(s) = +1 nếu s ≥ 0, ngược lại −1 (hoặc 0)</div>
+<div><b>Đường biên</b>: w₁x₁ + w₂x₂ + b = 0 · giao trục: x₁ = −b/w₁, x₂ = −b/w₂</div>
+<div><b>Đường → trọng số</b>: x₂ = ax₁ + c ⇔ ax₁ − x₂ + c = 0 ⇒ w = ±[a, −1], b = ±c</div>
+<div><b>Luật học</b> (mẫu sai): w ← w + η·t·x ; b ← b + η·t</div>
+<div><b>Chi phí</b>: J(θ) = Σ_{x∈Y sai} (−t)(wᵀx + b) ≥ 0 ; ∂J/∂w = −Σ t·x ; ∂J/∂b = −Σ t</div>
+</div>
+<p class="small"><b>Chọn dấu</b>: thử 1 điểm của lớp +1 trên hình → phải có s ≥ 0; nếu không thì đổi dấu cả w và b. VD x₂ = 2.5x₁ − 3, lớp +1 phía trên ⇒ w = [−2.5, 1], b = 3, y = τ(−2.5x₁ + x₂ + 3).</p>
+<table>
+<tr><th>Cổng (τ ∈ {0,1})</th><th>s</th></tr>
+<tr><td>AND</td><td class="m">x₁ + x₂ − 1.5</td></tr>
+<tr><td>OR</td><td class="m">x₁ + x₂ − 0.5</td></tr>
+<tr><td>NOT</td><td class="m">−x + 0.5</td></tr>
+<tr><td>XOR (2 lớp)</td><td class="m">n₁=AND, n₂=OR, y=τ(n₂ − n₁ − 0.5)</td></tr>
+</table>
+<p class="small"><b>XOR không tách tuyến tính</b> ⇒ 1 perceptron không giải được, cần MLP (tầng ẩn). MLP hàm bước: tính lần lượt neuron 1 → 2 → 3, mỗi neuron sᵢ = Σwx + b rồi τ. XOR(1,1): n₁=1, n₂=1 → s=−0.5 → 0.</p>
+<div class="ex"><b>Đề cũ 2.2</b> w₀=(−0.5,1), b₀=0.5: s=−0.5x₁+x₂+0.5; biên x₂=0.5x₁−0.5 qua (1,0),(0,−0.5). a(0,0): s=0.5→+1 ✗; b(0,1): 1.5→+1 ✗; c(1,0): 0→+1 ✗; d(1,1): 1→+1 ✓ (t=−1,−1,−1,+1). J = 0.5+1.5+0 = 2.0.</div>
+</div>
+
+<!-- =========================== TRANG 2 =========================== -->
+<div class="page" id="p2">
+<h1>TỜ 2/4 — Perceptron→MLP: tham số, lan truyền thuận/ngược; CNN <small>(M02, M03-B2, M04, M05-B3)</small></h1>
+<h2>6. Thuật ngữ, chuẩn hóa, optimizer</h2>
+<ul>
+<li><b>Epoch</b> = 1 lượt qua toàn bộ N mẫu; <b>iteration</b> = 1 lần cập nhật; số iteration/epoch = ⌈N/B⌉.</li>
+<li><b>Chuẩn hóa</b>: z-score x′=(x−μ)/σ; min-max x′=(x−min)/(max−min). Tính μ,σ chỉ trên tập train.</li>
+<li><b>Leaky ReLU</b>: f=max(αz,z), f′=α khi z&lt;0 (tránh dying ReLU).</li>
+</ul>
+<div class="f">
+<div><b>L2</b>: L′ = L + (λ/2)‖w‖² ⇒ g′ = g + λw ⇒ w ← w(1−ηλ) − ηg (weight decay)</div>
+<div><b>Momentum</b>: v ← βv + g ;  θ ← θ − ηv  (β≈0.9)</div>
+<div><b>Adam</b>: m ← β₁m+(1−β₁)g ; v ← β₂v+(1−β₂)g² ; m̂=m/(1−β₁ᵗ), v̂=v/(1−β₂ᵗ) ; θ ← θ − η·m̂/(√v̂+ε)</div>
+<div>Bước 1 của Adam: m̂=g, v̂=g² ⇒ bước ≈ η·sign(g)</div>
+</div>
+<p class="small"><b>Khởi tạo</b>: 1 neuron khởi tạo 0 được (M01), nhưng MLP mà mọi trọng số = 0 thì các neuron ẩn đối xứng, học giống hệt nhau → dùng khởi tạo ngẫu nhiên nhỏ (Xavier cho tanh/sigmoid, He cho ReLU).</p>
+
+
+<h2>6. Kiến trúc &amp; kích thước</h2>
+<div class="f">
+<div>Tầng l: n_in → n_out: <b>W⁽ˡ⁾ ∈ ℝ^(n_out×n_in), b⁽ˡ⁾ ∈ ℝ^(n_out)</b></div>
+<div>Số tham số tầng = n_out·n_in + n_out = n_out(n_in + 1)</div>
+<div>VD 3→4(ReLU)→3(softmax): 4·3+4 + 3·4+3 = 12+4+12+3 = <b>31</b></div>
+<div>VD 3→4(ReLU)→1(sigmoid): W⁽¹⁾ 4×3, b⁽¹⁾ 4×1, W⁽²⁾ 1×4, b⁽²⁾ 1×1 → 21 tham số</div>
+</div>
+<p>Ký hiệu “3→4(ReLU)→1”: 3 đặc trưng vào, tầng ẩn 4 neuron ReLU, 1 đầu ra. Ba bài toán (hồi quy / nhị phân / đa lớp) chỉ khác <b>tầng ra + loss</b> (mục 2).</p>
+
+<h2>7. Lan truyền thuận (forward)</h2>
+<div class="f">
+<div>z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾ ,  a⁽¹⁾ = f(z⁽¹⁾)  (f = ReLU)</div>
+<div>z⁽²⁾ = W⁽²⁾a⁽¹⁾ + b⁽²⁾ ,  ŷ = g(z⁽²⁾)  (g = identity / σ / softmax)</div>
+<div>Phần tử: zᵢ = Σⱼ Wᵢⱼ xⱼ + bᵢ  (hàng i của W nhân với x)</div>
+</div>
+<p class="small"><b>Mẹo nhân ma trận tay:</b> viết từng hàng: “Hàng 1: 0.5·1.2 + (−0.3)(−0.7) + 0.2·0.3 + 0.1 = 0.97”. Cẩn thận dấu khi nhân hai số âm. Bag-of-embeddings (M04): x = trung bình các vector embedding của câu, rồi vào MLP như thường.</p>
+
+<h2>8. Lan truyền ngược (backprop) — tổng quát</h2>
+<div class="f">
+<div>① δ⁽ᴸ⁾ = ∂L/∂z⁽ᴸ⁾ (bảng mục 3)</div>
+<div>② <b>∂L/∂W⁽ˡ⁾ = δ⁽ˡ⁾ · (a⁽ˡ⁻¹⁾)ᵀ</b>   (a⁽⁰⁾ = x)  → cùng kích thước W⁽ˡ⁾</div>
+<div>③ <b>∂L/∂b⁽ˡ⁾ = δ⁽ˡ⁾</b></div>
+<div>④ <b>δ⁽ˡ⁻¹⁾ = [(W⁽ˡ⁾)ᵀ δ⁽ˡ⁾] ⊙ f′(z⁽ˡ⁻¹⁾)</b>   (⊙ = nhân từng phần tử)</div>
+<div>⑤ W ← W − η·∂L/∂W ; b ← b − η·∂L/∂b  (dùng W CŨ ở bước ④)</div>
+</div>
+<p><b>Chain rule 1 trọng số</b> (để giải thích):<br>
+<span class="m">∂L/∂w₁₁⁽¹⁾ = (∂L/∂ŷ)(∂ŷ/∂a₁)(∂a₁/∂z₁)(∂z₁/∂w₁₁) = (ŷ−y)·w₁⁽²⁾·f′(z₁)·x₁</span></p>
+<p><b>Ngoại tích</b> δ·aᵀ: phần tử (i,j) = δᵢ·aⱼ. VD δ=[−0.5;0], x=[1;2] → [[−0.5, −1],[0, 0]].</p>
+<div class="warn">Neuron có z ≤ 0 (ReLU) ⇒ f′=0 ⇒ δ=0 ⇒ <b>không truyền gradient</b>: cả hàng của ∂L/∂W⁽¹⁾ và phần tử ∂L/∂b⁽¹⁾ tương ứng = 0, tham số đó không đổi.</div>
+
+<h2>9. Ví dụ đầy đủ: MLP hồi quy 1 bước (M02-C2)</h2>
+<div class="ex">
+x=[1;2], y=2, W⁽¹⁾=[[1,0],[−1,1]], b⁽¹⁾=[0;−2], W⁽²⁾=[0.5,−1], b⁽²⁾=0.5, L=½(ŷ−y)², η=0.1<br>
+<b>Fwd:</b> z⁽¹⁾=[1;−1] → a⁽¹⁾=[1;0] → ŷ=z⁽²⁾=0.5·1−1·0+0.5=1 → L=0.5<br>
+<b>Out:</b> δ⁽²⁾=ŷ−y=−1 → ∂W⁽²⁾=δ⁽²⁾a⁽¹⁾ᵀ=[−1,0], ∂b⁽²⁾=−1<br>
+<b>Ẩn:</b> W⁽²⁾ᵀδ⁽²⁾=[−0.5;1], ReLU′=[1;0] → δ⁽¹⁾=[−0.5;0] → ∂W⁽¹⁾=[[−0.5,−1],[0,0]], ∂b⁽¹⁾=[−0.5;0]<br>
+<b>Update:</b> W⁽¹⁾=[[1.05,0.1],[−1,1]], b⁽¹⁾=[0.05;−2], W⁽²⁾=[0.6,−1], b⁽²⁾=0.6<br>
+<b>Kiểm tra:</b> z⁽¹⁾=[1.3;−1], a=[1.3;0], ŷ=1.38, L=0.1922 &lt; 0.5 ✓
+</div>
+
+<h2>10. Ví dụ: MLP phân lớp softmax (M02-C3)</h2>
+<div class="ex">
+a⁽¹⁾=[1;1], z⁽²⁾=[1;0;1] → D = e¹+e⁰+e¹ = 2e+1 = 6.4366 → ŷ=[0.4223;0.1554;0.4223] (Σ=1)<br>
+Nhãn lớp 2: L = −ln 0.1554 = ln 6.4366 = <b>1.8620</b><br>
+δ⁽²⁾ = ŷ−y = [0.4223; −0.8446; 0.4223] → ∂W⁽²⁾ = δ⁽²⁾a⁽¹⁾ᵀ (3×2, mỗi hàng 2 phần tử bằng nhau), ∂b⁽²⁾ = δ⁽²⁾
+</div>
+
+<h2>11. Ví dụ: MLP nhị phân (M03-B2, M04-B1)</h2>
+<div class="ex">
+M03: h=ReLU(z⁽¹⁾)=[0.97;0;0;0], z⁽²⁾=0.6·0.97+0.15=0.732, ŷ=σ(0.732)=0.6752 ≥ 0.5 → lớp 1.<br>
+M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.5−1=−1.5, ŷ=σ(−1.5)=0.1824 → nhãn 0; y=0: BCE=−ln(1−0.1824)=0.2014.
+</div>
+
+<h2>12. Vì sao cần hàm kích hoạt phi tuyến (M05-B3)</h2>
+<p>Bỏ ReLU: h = z ⇒ ŷ = W⁽²⁾(W⁽¹⁾x+b⁽¹⁾)+b⁽²⁾ = (W⁽²⁾W⁽¹⁾)x + (W⁽²⁾b⁽¹⁾+b⁽²⁾) — vẫn là hàm affine. <b>Hợp các phép affine là affine</b> ⇒ nhiều tầng tuyến tính ≡ 1 tầng. VD M05: ŷ = 2(x₁+x₂−2)+3(2x₁−x₂)+0.5 = 8x₁ − x₂ − 3.5. ReLU đưa vào tính phi tuyến để biểu diễn quan hệ phức tạp.</p>
+<div class="ex">M05-B3: x=[1,2]: z=[1;0] → h=[1;0] (ReLU(0)=0) → ŷ=2·1+3·0+0.5=2.5. Loss: MSE (MAE/Huber nếu ngoại lai).</div>
+
+<h2>13. Đa nhiệm &amp; pipeline (M05-B1, B2)</h2>
+<ul>
+<li><b>2 đầu ra chung đầu vào</b>: ŷ = wᵀx+b (identity, MSE) và p = σ(w_cᵀx+b_c) (BCE); L = L_MSE + λL_BCE. VD ŷ=2·2+3·1+1=8; z_c=−1 → p=0.2689 → c=0.</li>
+<li><b>Ưu</b>: chia sẻ biểu diễn, 2 nhiệm vụ cùng lúc, mỗi đầu loss riêng. <b>Hạn chế</b>: nhiệm vụ có thể xung đột gradient; phải chọn λ; nếu đầu ra tuyến tính thì không biểu diễn quan hệ phi tuyến.</li>
+<li><b>Phát hiện bất thường</b>: xₜ → hồi quy ŷₜ → phần dư rₜ=|yₜ−ŷₜ| → logistic p(a=1|rₜ) → so ngưỡng. VD ŷ=0.5+0.3·3=2.9, r=1.1, z=2·1.1−1=1.2, p=0.7685 &gt; 0.7 → cảnh báo. Chỉ cảnh báo <b>sau khi</b> đo được yₜ.</li>
+<li><b>Chống rò rỉ dữ liệu (chuỗi thời gian)</b>: chia theo thời gian (train trước, val/test sau), không xáo trộn; fit chuẩn hóa/khối hồi quy chỉ trên train; không dùng thông tin tương lai/nhãn test để chọn tham số.</li>
+</ul>
+
+<h2>14. Backprop mẫu: sigmoid + BCE (M03-B2, giả sử y=1)</h2>
+<div class="f">
+<div>δ⁽²⁾ = ŷ − y (vô hướng) ;  ∂W⁽²⁾ = δ⁽²⁾hᵀ (1×4) ;  ∂b⁽²⁾ = δ⁽²⁾</div>
+<div>δ⁽¹⁾ = W⁽²⁾ᵀδ⁽²⁾ ⊙ 1[z⁽¹⁾&gt;0] (4×1) ;  ∂W⁽¹⁾ = δ⁽¹⁾xᵀ (4×3)</div>
+</div>
+<div class="ex">ŷ=0.67524, y=1: L=−ln 0.67524=0.3927; δ⁽²⁾=−0.32476 · h=[0.97;0;0;0] → ∂W⁽²⁾=[−0.3150,0,0,0], ∂b⁽²⁾=−0.3248 · W⁽²⁾=[0.6,−0.4,0.2,0.5], mask=[1,0,0,0] → δ⁽¹⁾=[−0.1949;0;0;0] · x=[1.2;−0.7;0.3] → hàng 1 của ∂W⁽¹⁾=[−0.2338, 0.1364, −0.0585], các hàng khác 0; ∂b⁽¹⁾=[−0.1949;0;0;0].</div>
+
+<h2>C. CNN — kích thước, tham số, tính tay</h2>
+<div class="f">
+<div><b>O = ⌊(N + 2P − K)/S⌋ + 1</b>  (N: cạnh vào, K: kernel, P: padding, S: stride)</div>
+<div>“valid”: P=0 · “same” (S=1): P=(K−1)/2 ⇒ O=N</div>
+<div>Bộ lọc có độ sâu = C_in ; <b>độ sâu output = số bộ lọc</b></div>
+<div><b>Tham số Conv</b> = (K·K·C_in + 1)·C_out ;  Dense = (n_in + 1)·n_out</div>
+<div>Pool F×F (mặc định S=F): O = ⌊(N − F)/S⌋ + 1 ; ReLU/Pool/Flatten: 0 tham số</div>
+<div>Flatten H×W×C → H·W·C</div>
+</div>
+<p class="small"><b>Tích chập tay</b>: trượt kernel, mỗi vị trí = Σ(phần tử ⊙ kernel). Convolution thật lật kernel 180° (kernel đối xứng thì như nhau); framework DL dùng cross-correlation (không lật). <b>Max-pool</b>: lấy max mỗi ô F×F; avg-pool: trung bình.</p>
+<div class="ex"><b>Đề 4.1</b> 128×128×3, 32 lọc 3×3, S=2, P=1: O=⌊(128+2−3)/2⌋+1=64 → 64×64×32; lọc 3×3×3; tham số (27+1)·32=896.<br>
+<b>Đề 4.2</b> X 4×4, K=[[0,−¼,0],[−¼,1,−¼],[0,−¼,0]] (= tâm − ¼·4 láng giềng): (0,0): 7−(6+1+3+8)/4=2.5; (0,1): 3−(3+7+4+4)/4=−1.5; (1,0): 8−(7+5+4+7)/4=2.25; (1,1): 4−(3+8+4+4)/4=−0.75 → max-pool 2×2 = <b>2.5</b>.</div>
+<table>
+<tr><th>Đề 5.1 Lớp</th><th>Output</th><th>Tham số</th></tr>
+<tr><td>Input</td><td>28×28×1</td><td>0</td></tr>
+<tr><td>Conv2D 64, 3×3, valid</td><td>26×26×64</td><td>(9+1)·64=640</td></tr>
+<tr><td>ReLU</td><td>26×26×64</td><td>0</td></tr>
+<tr><td>MaxPool 2×2</td><td>13×13×64</td><td>0</td></tr>
+<tr><td>Flatten</td><td>10816</td><td>0</td></tr>
+<tr><td>Dense 128</td><td>128</td><td>10816·128+128=1 384 576</td></tr>
+<tr><td>Dense 10 (softmax)</td><td>10</td><td>128·10+10=1 290</td></tr>
+</table>
+<p class="small"><b>Vì sao CNN</b>: kết nối cục bộ + chia sẻ trọng số ⇒ ít tham số hơn Dense rất nhiều; pooling giảm kích thước, bất biến dịch chuyển nhỏ; học đặc trưng phân cấp (cạnh → hình → vật). Transfer learning: dùng lại mạng đã huấn luyện, fine-tune tầng cuối.</p>
+</div>
+
+<!-- =========================== TRANG 3 =========================== -->
+<div class="page" id="p3">
+<h1>TỜ 3/4 — RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
+<h2>15. Embedding, Dropout, BatchNorm</h2>
+<ul>
+<li><b>Embedding</b> E ∈ ℝ^(V×d): e(w) = hàng của E = one-hotᵀ·E. Số tham số = V·d. Bag-of-embeddings: x = (1/T)Σ e(wₜ).</li>
+<li><b>Dropout</b> (p): lúc train tắt ngẫu nhiên neuron với xác suất p, nhân phần còn lại với 1/(1−p) (inverted dropout); lúc test giữ nguyên ⇒ chống overfitting.</li>
+<li><b>BatchNorm</b>: x̂ = (x−μ_B)/√(σ²_B+ε), y = γx̂+β ⇒ ổn định, train nhanh hơn, cho phép η lớn hơn.</li>
+<li><b>Early stopping</b>: dừng khi loss validation không giảm sau k epoch.</li>
+</ul>
+
+<h2>16. Kiểm tra nhanh kích thước</h2>
+<table>
+<tr><th>Đại lượng</th><th>Kích thước</th></tr>
+<tr><td>x (1 mẫu)</td><td>n₀×1</td></tr>
+<tr><td>W⁽ˡ⁾ · ∂L/∂W⁽ˡ⁾</td><td>nₗ×nₗ₋₁</td></tr>
+<tr><td>b⁽ˡ⁾, z⁽ˡ⁾, a⁽ˡ⁾, δ⁽ˡ⁾</td><td>nₗ×1</td></tr>
+<tr><td>Batch X (B mẫu, dạng hàng)</td><td>B×n₀ → Z = XWᵀ + bᵀ</td></tr>
+<tr><td>Softmax ŷ, one-hot y</td><td>K×1</td></tr>
+</table>
+
+<h2>14. RNN (vanilla, Elman)</h2>
+<div class="f">
+<div><b>hₜ = tanh(W_x xₜ + W_h hₜ₋₁ + b_h)</b> ,  h₀ = 0</div>
+<p class="small"><b>Đề 5.2 (ký hiệu U, V, W)</b>: sₜ = tanh(U·xₜ + W·sₜ₋₁ + b), oₜ = softmax(V·sₜ + c), s₀ = 0; U, V, W dùng chung mọi t.</p>
+<div>Many-to-one: <b>ŷ = σ(W_y h_T + b_y)</b> (nhị phân) · softmax (nhiều lớp) · identity (hồi quy)</div>
+<div>Many-to-many: ŷₜ = g(W_y hₜ + b_y) tại mọi bước</div>
+</div>
+<table>
+<tr><th>Tham số</th><th>Kích thước</th><th>VD D=2,H=3,O=1</th></tr>
+<tr><td>W_x (W_xh)</td><td>H × D</td><td>3×2</td></tr>
+<tr><td>W_h (W_hh)</td><td>H × H</td><td>3×3</td></tr>
+<tr><td>b_h</td><td>H</td><td>3×1</td></tr>
+<tr><td>W_y</td><td>O × H</td><td>1×3</td></tr>
+<tr><td>b_y</td><td>O</td><td>1×1</td></tr>
+</table>
+<p class="small">Tổng = HD + H² + H + OH + O (VD: 6+9+3+3+1 = 22). <b>Tham số dùng chung cho mọi bước t</b> ⇒ số tham số không phụ thuộc độ dài chuỗi.</p>
+<p><b>Bảng làm bài:</b> t | W_x xₜ | W_h hₜ₋₁ | aₜ = tổng + b_h | hₜ = tanh(aₜ). Giữ 4–5 chữ số thập phân ở các bước trung gian, làm tròn ở cuối.</p>
+<div class="warn"><b>One-hot:</b> nếu xₜ là one-hot vị trí k thì W_x xₜ = <b>cột k</b> của W_x (không cần nhân). VD V=[i, love, sports, books, movies], “love” → cột 2.</div>
+<div class="ex"><b>M04 (i love sports)</b>, H=2: a₁=[0.2;0.7] → h₁=[0.197;0.604]; a₂=[0.199;0.983] → h₂=[0.196;0.754]; a₃=[0.269;1.143] → h₃=[0.263;0.815]; z=0.5·0.263−0.4·0.815+0.1=−0.095 → ŷ=0.476 → lớp 0.<br>
+<b>M04-B2</b>: a₁=[1;1] → h₁=[0.7616;0.7616]; a₂=[2.7616;1.7616] → h₂=[0.9920;0.9427]; a=0.9347 → ŷ=0.7180 → nhãn 1; BCE(y=1)=−ln 0.718=0.3313. Hồi quy trên h₂: ŝ=−0.5·0.992+0.9427=0.4467, MSE với s=0.4: 0.0022.<br>
+<b>M05-B4</b>: x=(1,0): a₁=[0.5;−0.5] → h₁=[0.4621;−0.4621]; a₂=W_h h₁=[0.2311;−0.2311] → h₂=[0.2270;−0.2270]; z=0.254 → p=0.5632 → c=1.<br>
+<b>M03</b> 4 bước, H=3: h₄=[−0.3523;0.6213;0.0750], z=−0.2030 → ŷ=0.4494 → lớp 0.</div>
+<p><b>Vai trò h_T</b>: vector tóm tắt (encoding) cả chuỗi, được cập nhật qua từng token nên chứa thông tin h₁…h_{T−1} và x_T; many-to-one chỉ đưa h_T vào lớp phân loại.</p>
+
+<h2>15. BPTT, vanishing / exploding gradient</h2>
+<div class="f">
+<div>∂L/∂hₖ = ∂L/∂h_T · ∏_{t=k+1}^{T} ∂hₜ/∂hₜ₋₁ ,  ∂hₜ/∂hₜ₋₁ = diag(1 − hₜ²)·W_h</div>
+<div>Tích nhiều thừa số &lt;1 ⇒ <b>triệt tiêu</b> (khó nhớ xa); &gt;1 ⇒ <b>bùng nổ</b></div>
+<div>∂L/∂W_h = Σₜ δₜ hₜ₋₁ᵀ (cộng dồn qua mọi bước vì dùng chung W_h)</div>
+</div>
+<p class="small">Khắc phục: LSTM/GRU (đường cộng tính qua cₜ), gradient clipping (bùng nổ), khởi tạo tốt, truncated BPTT, attention.</p>
+
+<h2>16. LSTM</h2>
+<div class="f">
+<div>fₜ = σ(W_f[hₜ₋₁; xₜ] + b_f)  — cổng quên</div>
+<div>iₜ = σ(W_i[hₜ₋₁; xₜ] + b_i)  — cổng vào</div>
+<div>gₜ = tanh(W_g[hₜ₋₁; xₜ] + b_g) — ứng viên (c̃ₜ)</div>
+<div>oₜ = σ(W_o[hₜ₋₁; xₜ] + b_o)  — cổng ra</div>
+<div><b>cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ gₜ</b>   <b>hₜ = oₜ ⊙ tanh(cₜ)</b></div>
+<div>Số tham số = 4·[H(D+H) + H]</div>
+</div>
+<ul class="small">
+<li><b>cₜ</b> = trạng thái ô (bộ nhớ dài hạn, cập nhật <b>cộng tính</b>); <b>hₜ</b> = trạng thái ẩn (đầu ra lộ ra cho tầng sau).</li>
+<li><b>Cổng quên</b> quyết định giữ bao nhiêu cₜ₋₁: f≈1 nhớ lâu, f≈0 xóa. Đường cộng ⇒ gradient qua nhiều bước ít bị triệt tiêu (∂cₜ/∂cₜ₋₁ = fₜ).</li>
+</ul>
+<div class="ex"><b>M05-B5</b> (f=i=o=0.5, g=tanh(0.5)=0.4621 mỗi bước): c₁=0.5·0+0.5·0.4621=0.2311, h₁=0.5·tanh(0.2311)=0.1135; c₂=0.5·0.2311+0.2311=0.3466, h₂=0.5·tanh(0.3466)=0.1667; ŷ=1+2·0.1667=1.3333; logit=5·0.1667−1=−0.1667 → p=0.4584 → không cảnh báo.</div>
+
+<h2>17. GRU (tham khảo)</h2>
+<div class="f">
+<div>zₜ = σ(W_z[hₜ₋₁;xₜ]) ,  rₜ = σ(W_r[hₜ₋₁;xₜ])</div>
+<div>h̃ₜ = tanh(W[rₜ⊙hₜ₋₁; xₜ]) ,  hₜ = (1−zₜ)⊙hₜ₋₁ + zₜ⊙h̃ₜ</div>
+<div>Số tham số = 3·[H(D+H) + H] (ít hơn LSTM, không có cₜ)</div>
+</div>
+
+<h2>18. Seq2Seq (encoder–decoder)</h2>
+<div class="f">
+<div>Encoder: hₜ = tanh(W_x xₜ + W_h hₜ₋₁) ;  <b>c = h_T</b> (vector ngữ cảnh)</div>
+<div>Decoder: sₜ = tanh(f(sₜ₋₁, e(yₜ₋₁), c)) ;  zₜ = W_o sₜ + b_o ;  <b>pₜ = softmax(zₜ)</b></div>
+<div>Greedy: ŷₜ = argmax pₜ ;  dừng khi sinh &lt;eos&gt; hoặc đạt độ dài tối đa</div>
+<div>Loss = Σₜ −ln pₜ(yₜ*) (cross-entropy theo từng token, cộng qua các bước)</div>
+</div>
+<ul class="small">
+<li><b>Huấn luyện:</b> teacher forcing — đưa token <i>đúng</i> của bước trước vào decoder. <b>Suy luận:</b> tự hồi quy — đưa token mô hình vừa sinh.</li>
+<li><b>Hạn chế:</b> nén cả câu nguồn vào 1 vector c cố định (nút thắt thông tin) ⇒ câu dài mất chi tiết ⇒ dùng <b>Attention</b>: αₜᵢ = softmax(score(sₜ₋₁,hᵢ)), cₜ = Σᵢ αₜᵢhᵢ (mỗi bước nhìn lại mọi hᵢ).</li>
+</ul>
+<div class="ex"><b>M05-B6</b> “turn left”: h₁=tanh(0.5)=0.4621, h₂=tanh(0.25+0.2311)=0.4471=c. s₁=tanh(0.5·0.4471)=0.2199 → z₁=[0.4398;−0.2199;0;−1] → p₁=[0.4170;0.2156;0.2686;0.0988] → “tournez”. e₁=1: s₂=tanh(0.2236+0.5)=0.6191 → z₂=[−1.7618;1.3809;0;−1] → p₂=[0.0311;0.7210;0.1812;0.0667] → “gauche”.</div>
+
+<h2>19. RNN vs MLP bag-of-embeddings</h2>
+<p>Trung bình embedding <b>làm mất thứ tự từ</b>: “dog bites man” và “man bites dog” cho cùng x. RNN xử lý tuần tự, giữ ngữ cảnh trong hₜ ⇒ phân biệt được; tín hiệu ở bước đầu (VD “hoàn tiền”) vẫn ảnh hưởng tới h_T. Hạn chế RNN: phụ thuộc dài (vanishing), xử lý tuần tự khó song song.</p>
+
+<h2>20. Các kiểu RNN</h2>
+<table>
+<tr><th>Kiểu</th><th>Ví dụ</th></tr>
+<tr><td>one-to-one</td><td>MLP thường</td></tr>
+<tr><td>one-to-many</td><td>sinh chú thích ảnh</td></tr>
+<tr><td>many-to-one</td><td>phân loại cảm xúc, spam (M04)</td></tr>
+<tr><td>many-to-many (đồng bộ)</td><td>gán nhãn từ loại, NER</td></tr>
+<tr><td>many-to-many (seq2seq)</td><td>dịch máy (M05-B6)</td></tr>
+</table>
+<p class="small"><b>Bidirectional</b>: hₜ = [→hₜ ; ←hₜ] (kích thước 2H), dùng ngữ cảnh 2 phía, không dùng cho sinh văn bản tự hồi quy. <b>Stacked RNN</b>: hₜ của tầng dưới là xₜ của tầng trên.</p>
+
+<h2>21. Attention tính tay</h2>
+<div class="f">
+<div>Điểm: eᵢ = sᵀhᵢ (dot) · hoặc vᵀtanh(W₁s+W₂hᵢ) (additive)</div>
+<div>αᵢ = softmax(e)ᵢ = exp(eᵢ)/Σⱼexp(eⱼ) ;  c = Σᵢ αᵢhᵢ</div>
+<div>Self-attention: Attention(Q,K,V) = softmax(QKᵀ/√d_k)·V</div>
+</div>
+<div class="ex">VD h₁=[1;0], h₂=[0;1], s=[2;0]: e=(2,0) → α=(e²/(e²+1), 1/(e²+1))=(0.8808, 0.1192) → c=[0.8808; 0.1192].</div>
+
+<h2>22. Mô hình ngôn ngữ (LM)</h2>
+<div class="f">
+<div>P(w₁…w_T) = ∏ₜ P(wₜ | w₁…wₜ₋₁)</div>
+<div>Bigram (MLE): P(w | v) = count(v,w) / count(v)  · Laplace: (count(v,w)+1)/(count(v)+V)</div>
+<div>RNN-LM: pₜ = softmax(W_y hₜ + b) dự đoán token kế tiếp; L = −(1/T)Σ ln pₜ(wₜ₊₁)</div>
+<div><b>Perplexity</b> = exp(L) = (∏ pₜ)^(−1/T) (càng nhỏ càng tốt)</div>
+</div>
+<div class="ex">VD p = 0.5, 0.25: L = (0.693+1.386)/2 = 1.0397 → PPL = e^1.0397 = 2.828 (=√8).</div>
+</div>
+
+<!-- =========================== TRANG 4 =========================== -->
+<div class="page" id="p4">
+<h1>TỜ 4/4 — Bảng tra số, lý thuyết, checklist, CRISP-DM, ma trận nhầm lẫn <small>(σ′ = σ(1−σ); σ(−x)=1−σ(x); tanh(−x)=−tanh x)</small></h1>
+
+<h2>20. Bảng tra eˣ, σ, tanh (x ≥ 0)</h2>
+__VALUE_TABLE__
+__EXTRA_TABLE__
+<p class="small">Nội suy tuyến tính giữa 2 dòng: f(x) ≈ f(a) + (x−a)/(0.1)·[f(a+0.1) − f(a)]. Giá trị âm: σ(−0.095) = 1 − σ(0.095) ≈ 0.476.</p>
+
+<h2>21. Bảng −ln p (dùng cho BCE/CE)</h2>
+__LN_TABLE__
+<p class="small">Hàng = phần mười, cột = phần trăm. VD −ln 0.72 → hàng 0.7, cột +.02 = 0.329. ln(ab)=ln a+ln b; −ln(1−p) tra tại 1−p. ln 2=0.6931, ln 3=1.0986, ln 10=2.3026, e=2.71828.</p>
+
+<h2>22. Mẫu trả lời lý thuyết / nhận xét</h2>
+<ul>
+<li><b>Gradient sigmoid nhỏ hơn tuyến tính?</b> Chain rule thêm thừa số σ′(z)=ŷ(1−ŷ) ≤ 0.25 ⇒ mỗi số hạng bị nhân ≤ 0.25 (M01: −5.17 vs −22.67). Khi ŷ→0 hoặc 1: σ′→0 (bão hòa) ⇒ gradient triệt tiêu, học chậm.</li>
+<li><b>Trường hợp nào hội tụ nhanh hơn?</b> Tuyến tính (MSE 27.67→21.87 so với 22.92→22.60 sau 1 bước; tuyến tính hội tụ về w=2, b=1, MSE→0).</li>
+<li><b>Dữ liệu có hợp sigmoid?</b> Không nếu y ∉ (0,1); sigmoid hợp với xác suất/nhãn 0–1 (phân loại nhị phân).</li>
+<li><b>Chọn MSE hay BCE cho phân loại?</b> BCE: δ = ŷ−y không có σ′ nên không bị bão hòa; MSE+sigmoid học chậm khi sai nhiều.</li>
+<li><b>Tại sao ReLU ở tầng ẩn?</b> Tính toán rẻ, gradient = 1 khi z&gt;0 (giảm vanishing), tạo thưa. Nhược: “dying ReLU” (z≤0 mãi ⇒ không học) → Leaky ReLU.</li>
+<li><b>Tầng ra hồi quy dùng identity</b> vì y không bị chặn; sigmoid làm méo/giới hạn dự báo và bão hòa.</li>
+<li><b>Learning rate η</b>: quá lớn → dao động/phân kỳ; quá nhỏ → hội tụ chậm.</li>
+<li><b>Overfitting</b> (train tốt, val kém): thêm dữ liệu, regularization L2/dropout, early stopping, giảm độ phức tạp. Underfitting: tăng mô hình, train lâu hơn.</li>
+<li><b>Chỉ số hồi quy</b>: MAE (cùng đơn vị, dễ hiểu, ít bị ngoại lai), RMSE (cùng đơn vị, phạt nặng sai số lớn), R² (tỉ lệ phương sai giải thích được).</li>
+<li><b>Chỉ số phân loại</b>: Acc=(TP+TN)/N; Precision=TP/(TP+FP); Recall=TP/(TP+FN); F1=2PR/(P+R). Dữ liệu lệch lớp → dùng P/R/F1 thay Accuracy.</li>
+<li><b>Vì sao chọn RNN/LSTM</b> cho chuỗi: xét thứ tự &amp; ngữ cảnh, tham số dùng chung, chuỗi dài tùy ý. LSTM hơn RNN: nhớ xa nhờ cₜ và cổng quên.</li>
+<li><b>Ngưỡng quyết định</b>: p ≥ 0.5 → 1 (hoặc ngưỡng đề cho, VD 0.7). Hạ ngưỡng ↑ recall, ↓ precision.</li>
+</ul>
+
+<h2>23. Checklist trước khi nộp</h2>
+<ul class="small">
+<li>☐ Kích thước ∂L/∂W = kích thước W? ∂L/∂b = kích thước b?</li>
+<li>☐ Dùng đúng e = ŷ − y; dấu của gradient; update là <b>trừ</b> η·g.</li>
+<li>☐ Loss có ½ / chia N / hệ số 2 khớp đề? (M01: 2/N; M02: ½; M03: e²)</li>
+<li>☐ ReLU′ = 0 với z ≤ 0 → hàng tương ứng = 0.</li>
+<li>☐ Softmax: Σŷ = 1? CE chỉ lấy lớp đúng.</li>
+<li>☐ RNN: h₀ = 0, cộng b_h ở mọi bước, dùng hₜ₋₁ mới nhất.</li>
+<li>☐ Tính lại forward sau update → loss giảm (nếu đề hỏi).</li>
+<li>☐ Ghi đơn vị/nhãn kết luận rõ ràng (lớp 0/1, có cảnh báo hay không).</li>
+</ul>
+
+<h2>24. Thêm mẫu trả lời</h2>
+<ul class="small">
+<li><b>Train/val/test</b>: train để học, validation để chọn siêu tham số/early stopping, test chỉ đánh giá 1 lần cuối. Dữ liệu thời gian → chia theo thời gian.</li>
+<li><b>Ma trận nhầm lẫn</b>: hàng = thực tế, cột = dự đoán; TP (1→1), FN (1→0), FP (0→1), TN (0→0).</li>
+<li><b>Vanishing gradient</b>: sigmoid/tanh bão hòa, chuỗi dài, mạng sâu → dùng ReLU, LSTM/GRU, BatchNorm, residual, khởi tạo tốt. <b>Exploding</b> → gradient clipping.</li>
+<li><b>Seq2Seq + attention</b>: mỗi bước giải mã có ngữ cảnh cₜ riêng ⇒ không còn nút thắt, căn chỉnh được từ nguồn ↔ đích.</li>
+</ul>
+<div class="warn"><b>Lỗi đã gặp trong bài M (đừng lặp lại):</b> M02-d ghi b⁽¹⁾_mới=[0.05; 2] — đúng là [0.05; <b>−2</b>]; M03-A5 ghi ∂L/∂b = 9.64 — đúng là <b>−9.64</b> (cập nhật vẫn đúng). Luôn chép dấu cẩn thận.</div>
+
+<h2>Q. CRISP-DM &amp; ma trận nhầm lẫn</h2>
+<table>
+<tr><th>#</th><th>Bước</th><th>Vai trò</th></tr>
+<tr><td>1</td><td>Business Understanding</td><td>xác định mục tiêu kinh doanh → mục tiêu ML, tiêu chí thành công</td></tr>
+<tr><td>2</td><td><b>Data Understanding</b></td><td>thu thập, mô tả, khám phá (EDA), kiểm tra chất lượng (thiếu, nhiễu, ngoại lai)</td></tr>
+<tr><td>3</td><td><b>Data Preparation</b></td><td>làm sạch, chọn/biến đổi đặc trưng, mã hóa, chuẩn hóa, tạo tập train/test (tốn thời gian nhất)</td></tr>
+<tr><td>4</td><td>Modeling</td><td>chọn thuật toán, huấn luyện, tinh chỉnh siêu tham số (có thể quay lại 3)</td></tr>
+<tr><td>5</td><td>Evaluation</td><td>đánh giá theo mục tiêu kinh doanh, quyết định triển khai hay lặp lại</td></tr>
+<tr><td>6</td><td>Deployment</td><td>đưa vào sử dụng, giám sát, bảo trì, báo cáo</td></tr>
+</table>
+<p class="small">Mũi tên 2 chiều: 1 ↔ 2 và 3 ↔ 4. Vòng ngoài: quy trình lặp lại.</p>
+<p><b>Cách lập ma trận nhầm lẫn</b>: xét từng cặp (y_gt, y_pred): (1,1)=TP, (0,0)=TN, (0,1)=FP, (1,0)=FN; đếm → điền bảng hàng = thực tế, cột = dự đoán; kiểm tra tổng = N.</p>
+<div class="ex"><b>Đề 1.2</b> (15 mẫu): TP=6, FN=3, FP=4, TN=2. Acc=(6+2)/15=0.533; P=6/10=0.6; R=6/9=0.667; F1=2·0.6·0.667/1.267=0.632.
+<table><tr><th></th><th>Dự đoán 1</th><th>Dự đoán 0</th></tr><tr><th>Thực tế 1</th><td>TP 6</td><td>FN 3</td></tr><tr><th>Thực tế 0</th><td>FP 4</td><td>TN 2</td></tr></table></div>
+</div>
+</body></html>
+"""
+
+import re
+_n = iter(range(0, 100))
+HTML = re.sub(r"<h2>[0-9A-Z]+b?\. ", lambda m: f"<h2>{next(_n)}. ", HTML)
+out = HTML.replace("__VALUE_TABLE__", VALUE_TABLE).replace("__LN_TABLE__", LN_TABLE).replace("__EXTRA_TABLE__", EXTRA_TABLE)
+with open(os.path.join(HERE, "cheatsheet_M01-M05.html"), "w", encoding="utf-8") as fh:
+    fh.write(out)
+print("ok")
