@@ -85,7 +85,7 @@ b.k { color:#b00020; }
 
 <!-- =========================== TRANG 1 =========================== -->
 <div class="page" id="p1">
-<h1>CHEAT SHEET HỌC SÂU (cuối kỳ) — Phạm Trần Minh Khang · 3123411143 · DCT123C3 <small>| tờ 1/8: quy trình làm bài, hàm kích hoạt, loss, GD/SGD, perceptron</small></h1>
+<h1>1/8: Quy trình làm bài, hàm kích hoạt, loss, GD/SGD, perceptron</h1>
 
 <h2>0. Quy trình làm 1 bài tính tay (luôn theo thứ tự)</h2>
 <ol>
@@ -210,7 +210,7 @@ Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.1
 
 <!-- =========================== TRANG 2 =========================== -->
 <div class="page" id="p2">
-<h1>TỜ 2/8 — MLP: tham số, lan truyền thuận/ngược, đồ thị tính toán <small>(M02, M03-B2, M04, M05-B3)</small></h1>
+<h1>2/8: MLP: tham số, lan truyền thuận/ngược, đồ thị tính toán <small>(M02, M03-B2, M04, M05-B3)</small></h1>
 
 
 <h2>6. Kiến trúc &amp; kích thước</h2>
@@ -322,7 +322,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 
 <!-- =========================== TRANG 3 =========================== -->
 <div class="page" id="p3">
-<h1>TỜ 3/8 — (CUỐI KỲ) CNN, RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
+<h1>3/8: (CUỐI KỲ) CNN, RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
 <h2>C. CNN — kích thước, tham số, tính tay</h2>
 <div class="f">
 <div><b>O = ⌊(N + 2P − K)/S⌋ + 1</b>  (N: cạnh vào, K: kernel, P: padding, S: stride)</div>
@@ -448,7 +448,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 
 <!-- =========================== TRANG 4 =========================== -->
 <div class="page" id="p4">
-<h1>TỜ 4/8 — Bảng tra số, lý thuyết, checklist, CRISP-DM, ma trận nhầm lẫn <small>(σ′ = σ(1−σ); σ(−x)=1−σ(x); tanh(−x)=−tanh x)</small></h1>
+<h1>4/8: Bảng tra số, lý thuyết, checklist, CRISP-DM, ma trận nhầm lẫn <small>(σ′ = σ(1−σ); σ(−x)=1−σ(x); tanh(−x)=−tanh x)</small></h1>
 
 <h2>20. Bảng tra eˣ, σ, tanh (x ≥ 0)</h2>
 __VALUE_TABLE__
@@ -513,7 +513,7 @@ __LN_TABLE__
 </div>
 <!-- =========================== TRANG 5 =========================== -->
 <div class="page big" id="p5">
-<h1>TỜ 5/8 — Nền tảng ML: định nghĩa, dữ liệu, quy trình, đánh giá <small>(chương 01–04 · DL01, DL02b, DL03a, DL04a)</small></h1>
+<h1>5/8: Nền tảng ML: định nghĩa, dữ liệu, quy trình, đánh giá <small>(chương 01–04 · DL01, DL02b, DL03a, DL04a)</small></h1>
 
 <h2>A. Học máy là gì</h2>
 <div class="f">
@@ -618,7 +618,7 @@ acc = 0.8, n = 100 → 0.8 ± 0.078 = <b>[0.722; 0.878]</b>.</div>
 
 <!-- =========================== TRANG 6 =========================== -->
 <div class="page big" id="p6">
-<h1>TỜ 6/8 — Hồi quy, logistic, đồ thị tính toán, perceptron, MLP chi tiết <small>(chương 05–08 · DL05, DL06a, DLCoBan Ch01, Ch03)</small></h1>
+<h1>6/8: Hồi quy, logistic, đồ thị tính toán, perceptron, MLP chi tiết <small>(chương 05–08 · DL05, DL06a, DLCoBan Ch01, Ch03)</small></h1>
 
 <h2>G. Hồi quy tuyến tính (bình phương tối thiểu)</h2>
 <div class="f">
@@ -706,7 +706,7 @@ x.grad += y.grad·∂y/∂x</pre>
 
 <!-- =========================== TRANG 7 =========================== -->
 <div class="page big" id="p7">
-<h1>TỜ 7/8 — Huấn luyện tốt (Regularization, Optimization) &amp; CNN chi tiết <small>(chương 09–10 · DL09a, DL09b, DLCoBan Ch05)</small></h1>
+<h1>7/8: Huấn luyện tốt (Regularization, Optimization) &amp; CNN chi tiết <small>(chương 09–10 · DL09a, DL09b, DLCoBan Ch05)</small></h1>
 
 <h2>L. Regularization (↑ bias một chút, ↓ variance)</h2>
 <div class="f">
@@ -812,7 +812,7 @@ Adam bước 1, g = 0.5, η = 0.1: m = 0.05, v = 0.00025 → m̂ = 0.5, v̂ = 0.
 
 <!-- =========================== TRANG 8 =========================== -->
 <div class="page big" id="p8">
-<h1>TỜ 8/8 — RNN chi tiết, NLP, mô hình ngôn ngữ, thiết kế mạng <small>(chương 11–15 · DLCoBan Ch04, Ch06, Ch07)</small></h1>
+<h1>8/8: RNN chi tiết, NLP, mô hình ngôn ngữ, thiết kế mạng <small>(chương 11–15 · DLCoBan Ch04, Ch06, Ch07)</small></h1>
 
 <h2>O. RNN chi tiết</h2>
 <ul class="small">

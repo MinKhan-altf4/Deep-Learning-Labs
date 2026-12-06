@@ -41,7 +41,7 @@ b.k { color:#b00020; }
 
 <!-- =========================== TRANG 1 =========================== -->
 <div class="page" id="p1">
-<h1>CHEAT SHEET HỌC SÂU (cuối kỳ) — Phạm Trần Minh Khang · 3123411143 · DCT123C3 <small>| tờ 1/8: quy trình làm bài, hàm kích hoạt, loss, GD/SGD, perceptron</small></h1>
+<h1>1/8: Quy trình làm bài, hàm kích hoạt, loss, GD/SGD, perceptron</h1>
 
 <h2>0. Quy trình làm 1 bài tính tay (luôn theo thứ tự)</h2>
 <ol>
@@ -166,7 +166,7 @@ Sigmoid: ŷ=0.5, e=(−2.5,−4.5,−6.5), MSE=22.917, σ′=0.25 → g_w=−5.1
 
 <!-- =========================== TRANG 2 =========================== -->
 <div class="page" id="p2">
-<h1>TỜ 2/8 — MLP: tham số, lan truyền thuận/ngược, đồ thị tính toán <small>(M02, M03-B2, M04, M05-B3)</small></h1>
+<h1>2/8: MLP: tham số, lan truyền thuận/ngược, đồ thị tính toán <small>(M02, M03-B2, M04, M05-B3)</small></h1>
 
 
 <h2>8. Kiến trúc &amp; kích thước</h2>
@@ -278,7 +278,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 
 <!-- =========================== TRANG 3 =========================== -->
 <div class="page" id="p3">
-<h1>TỜ 3/8 — (CUỐI KỲ) CNN, RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
+<h1>3/8: (CUỐI KỲ) CNN, RNN, LSTM, (GRU), Seq2Seq <small>(M03-B2C2, M04, M05-B4…B6)</small></h1>
 <h2>20. CNN — kích thước, tham số, tính tay</h2>
 <div class="f">
 <div><b>O = ⌊(N + 2P − K)/S⌋ + 1</b>  (N: cạnh vào, K: kernel, P: padding, S: stride)</div>
@@ -404,7 +404,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 
 <!-- =========================== TRANG 4 =========================== -->
 <div class="page" id="p4">
-<h1>TỜ 4/8 — Bảng tra số, lý thuyết, checklist, CRISP-DM, ma trận nhầm lẫn <small>(σ′ = σ(1−σ); σ(−x)=1−σ(x); tanh(−x)=−tanh x)</small></h1>
+<h1>4/8: Bảng tra số, lý thuyết, checklist, CRISP-DM, ma trận nhầm lẫn <small>(σ′ = σ(1−σ); σ(−x)=1−σ(x); tanh(−x)=−tanh x)</small></h1>
 
 <h2>30. Bảng tra eˣ, σ, tanh (x ≥ 0)</h2>
 <table class='num'><tr><th>x</th><th>eˣ</th><th>e⁻ˣ</th><th>σ(x)</th><th>σ(−x)</th><th>σ′(x)</th><th>tanh x</th><th>1−tanh²</th></tr><tr><td><b>0.0</b></td><td>1.0000</td><td>1.0000</td><td>0.5000</td><td>0.5000</td><td>0.2500</td><td>0.0000</td><td>1.0000</td></tr><tr><td><b>0.1</b></td><td>1.1052</td><td>0.9048</td><td>0.5250</td><td>0.4750</td><td>0.2494</td><td>0.0997</td><td>0.9901</td></tr><tr><td><b>0.2</b></td><td>1.2214</td><td>0.8187</td><td>0.5498</td><td>0.4502</td><td>0.2475</td><td>0.1974</td><td>0.9610</td></tr><tr><td><b>0.3</b></td><td>1.3499</td><td>0.7408</td><td>0.5744</td><td>0.4256</td><td>0.2445</td><td>0.2913</td><td>0.9151</td></tr><tr><td><b>0.4</b></td><td>1.4918</td><td>0.6703</td><td>0.5987</td><td>0.4013</td><td>0.2403</td><td>0.3799</td><td>0.8556</td></tr><tr><td><b>0.5</b></td><td>1.6487</td><td>0.6065</td><td>0.6225</td><td>0.3775</td><td>0.2350</td><td>0.4621</td><td>0.7864</td></tr><tr><td><b>0.6</b></td><td>1.8221</td><td>0.5488</td><td>0.6457</td><td>0.3543</td><td>0.2288</td><td>0.5370</td><td>0.7116</td></tr><tr><td><b>0.7</b></td><td>2.0138</td><td>0.4966</td><td>0.6682</td><td>0.3318</td><td>0.2217</td><td>0.6044</td><td>0.6347</td></tr><tr><td><b>0.8</b></td><td>2.2255</td><td>0.4493</td><td>0.6900</td><td>0.3100</td><td>0.2139</td><td>0.6640</td><td>0.5591</td></tr><tr><td><b>0.9</b></td><td>2.4596</td><td>0.4066</td><td>0.7109</td><td>0.2891</td><td>0.2055</td><td>0.7163</td><td>0.4869</td></tr><tr><td><b>1.0</b></td><td>2.7183</td><td>0.3679</td><td>0.7311</td><td>0.2689</td><td>0.1966</td><td>0.7616</td><td>0.4200</td></tr><tr><td><b>1.1</b></td><td>3.0042</td><td>0.3329</td><td>0.7503</td><td>0.2497</td><td>0.1874</td><td>0.8005</td><td>0.3592</td></tr><tr><td><b>1.2</b></td><td>3.3201</td><td>0.3012</td><td>0.7685</td><td>0.2315</td><td>0.1779</td><td>0.8337</td><td>0.3050</td></tr><tr><td><b>1.3</b></td><td>3.6693</td><td>0.2725</td><td>0.7858</td><td>0.2142</td><td>0.1683</td><td>0.8617</td><td>0.2574</td></tr><tr><td><b>1.4</b></td><td>4.0552</td><td>0.2466</td><td>0.8022</td><td>0.1978</td><td>0.1587</td><td>0.8854</td><td>0.2162</td></tr><tr><td><b>1.5</b></td><td>4.4817</td><td>0.2231</td><td>0.8176</td><td>0.1824</td><td>0.1491</td><td>0.9051</td><td>0.1807</td></tr><tr><td><b>1.6</b></td><td>4.9530</td><td>0.2019</td><td>0.8320</td><td>0.1680</td><td>0.1398</td><td>0.9217</td><td>0.1505</td></tr><tr><td><b>1.7</b></td><td>5.4739</td><td>0.1827</td><td>0.8455</td><td>0.1545</td><td>0.1306</td><td>0.9354</td><td>0.1250</td></tr><tr><td><b>1.8</b></td><td>6.0496</td><td>0.1653</td><td>0.8581</td><td>0.1419</td><td>0.1217</td><td>0.9468</td><td>0.1036</td></tr><tr><td><b>1.9</b></td><td>6.6859</td><td>0.1496</td><td>0.8699</td><td>0.1301</td><td>0.1132</td><td>0.9562</td><td>0.0856</td></tr><tr><td><b>2.0</b></td><td>7.3891</td><td>0.1353</td><td>0.8808</td><td>0.1192</td><td>0.1050</td><td>0.9640</td><td>0.0707</td></tr><tr><td><b>2.1</b></td><td>8.1662</td><td>0.1225</td><td>0.8909</td><td>0.1091</td><td>0.0972</td><td>0.9705</td><td>0.0582</td></tr><tr><td><b>2.2</b></td><td>9.0250</td><td>0.1108</td><td>0.9002</td><td>0.0998</td><td>0.0898</td><td>0.9757</td><td>0.0479</td></tr><tr><td><b>2.3</b></td><td>9.9742</td><td>0.1003</td><td>0.9089</td><td>0.0911</td><td>0.0828</td><td>0.9801</td><td>0.0394</td></tr><tr><td><b>2.4</b></td><td>11.0232</td><td>0.0907</td><td>0.9168</td><td>0.0832</td><td>0.0763</td><td>0.9837</td><td>0.0324</td></tr><tr><td><b>2.5</b></td><td>12.1825</td><td>0.0821</td><td>0.9241</td><td>0.0759</td><td>0.0701</td><td>0.9866</td><td>0.0266</td></tr><tr><td><b>2.6</b></td><td>13.4637</td><td>0.0743</td><td>0.9309</td><td>0.0691</td><td>0.0644</td><td>0.9890</td><td>0.0218</td></tr><tr><td><b>2.7</b></td><td>14.8797</td><td>0.0672</td><td>0.9370</td><td>0.0630</td><td>0.0590</td><td>0.9910</td><td>0.0179</td></tr><tr><td><b>2.8</b></td><td>16.4446</td><td>0.0608</td><td>0.9427</td><td>0.0573</td><td>0.0540</td><td>0.9926</td><td>0.0147</td></tr><tr><td><b>2.9</b></td><td>18.1741</td><td>0.0550</td><td>0.9478</td><td>0.0522</td><td>0.0494</td><td>0.9940</td><td>0.0120</td></tr><tr><td><b>3.0</b></td><td>20.0855</td><td>0.0498</td><td>0.9526</td><td>0.0474</td><td>0.0452</td><td>0.9951</td><td>0.0099</td></tr></table>
@@ -469,7 +469,7 @@ M04: x=(e(w₁)+e(w₂))/2=[0.5;1.5], a₁=[1;2.5], h=[1;2.5], a₂=2·1−1·2.
 </div>
 <!-- =========================== TRANG 5 =========================== -->
 <div class="page big" id="p5">
-<h1>TỜ 5/8 — Nền tảng ML: định nghĩa, dữ liệu, quy trình, đánh giá <small>(chương 01–04 · DL01, DL02b, DL03a, DL04a)</small></h1>
+<h1>5/8: Nền tảng ML: định nghĩa, dữ liệu, quy trình, đánh giá <small>(chương 01–04 · DL01, DL02b, DL03a, DL04a)</small></h1>
 
 <h2>36. Học máy là gì</h2>
 <div class="f">
@@ -574,7 +574,7 @@ acc = 0.8, n = 100 → 0.8 ± 0.078 = <b>[0.722; 0.878]</b>.</div>
 
 <!-- =========================== TRANG 6 =========================== -->
 <div class="page big" id="p6">
-<h1>TỜ 6/8 — Hồi quy, logistic, đồ thị tính toán, perceptron, MLP chi tiết <small>(chương 05–08 · DL05, DL06a, DLCoBan Ch01, Ch03)</small></h1>
+<h1>6/8: Hồi quy, logistic, đồ thị tính toán, perceptron, MLP chi tiết <small>(chương 05–08 · DL05, DL06a, DLCoBan Ch01, Ch03)</small></h1>
 
 <h2>42. Hồi quy tuyến tính (bình phương tối thiểu)</h2>
 <div class="f">
@@ -662,7 +662,7 @@ x.grad += y.grad·∂y/∂x</pre>
 
 <!-- =========================== TRANG 7 =========================== -->
 <div class="page big" id="p7">
-<h1>TỜ 7/8 — Huấn luyện tốt (Regularization, Optimization) &amp; CNN chi tiết <small>(chương 09–10 · DL09a, DL09b, DLCoBan Ch05)</small></h1>
+<h1>7/8: Huấn luyện tốt (Regularization, Optimization) &amp; CNN chi tiết <small>(chương 09–10 · DL09a, DL09b, DLCoBan Ch05)</small></h1>
 
 <h2>48. Regularization (↑ bias một chút, ↓ variance)</h2>
 <div class="f">
@@ -768,7 +768,7 @@ Adam bước 1, g = 0.5, η = 0.1: m = 0.05, v = 0.00025 → m̂ = 0.5, v̂ = 0.
 
 <!-- =========================== TRANG 8 =========================== -->
 <div class="page big" id="p8">
-<h1>TỜ 8/8 — RNN chi tiết, NLP, mô hình ngôn ngữ, thiết kế mạng <small>(chương 11–15 · DLCoBan Ch04, Ch06, Ch07)</small></h1>
+<h1>8/8: RNN chi tiết, NLP, mô hình ngôn ngữ, thiết kế mạng <small>(chương 11–15 · DLCoBan Ch04, Ch06, Ch07)</small></h1>
 
 <h2>52. RNN chi tiết</h2>
 <ul class="small">
